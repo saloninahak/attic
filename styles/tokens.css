@@ -1,0 +1,113 @@
+/* Design tokens for "The Bindery". Every other stylesheet reads from here.
+   Colour names come from the binding trade: cloth, rag paper, iron gall ink,
+   rubric red and orpiment yellow. */
+
+@font-face {
+  font-family: "IM Fell English";
+  src: url("../fonts/im-fell-english-roman.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IM Fell English";
+  src: url("../fonts/im-fell-english-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Local fallbacks scaled to IM Fell's proportions, so lines wrap in the same
+   places before and after the real face arrives, and nothing jumps.
+   Numbers from tools/fallback_metrics.py. */
+@font-face {
+  font-family: "Fell fallback";
+  src: local("Georgia");
+  size-adjust: 92.7%;
+  ascent-override: 97.6%;
+  descent-override: 39.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fell fallback times";
+  src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 101.7%;
+  ascent-override: 89%;
+  descent-override: 35.7%;
+  line-gap-override: 0%;
+}
+
+/* The italic needs its own: IM Fell's italic is much narrower than its roman. */
+@font-face {
+  font-family: "Fell fallback";
+  src: local("Georgia Italic"), local("Georgia-Italic");
+  font-style: italic;
+  size-adjust: 78.1%;
+  ascent-override: 115.9%;
+  descent-override: 46.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fell fallback times";
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic");
+  font-style: italic;
+  size-adjust: 87.2%;
+  ascent-override: 103.8%;
+  descent-override: 41.7%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour */
+  --cloth: #1F4A45;
+  --rag: #E9EDEA;
+  --iron-gall: #1B2033;
+  --rubric: #B32A1B;
+  --orpiment: #E3B21C;
+
+  /* The gap between leaves and the shadow under a lifting leaf. */
+  --hollow: #0E1512;
+
+  /* Type */
+  --font: "IM Fell English", "Fell fallback", "Fell fallback times", serif;
+  --text-size: clamp(1.25rem, 1.12rem + 0.42vw, 1.4rem); /* 20px to 22.4px */
+  --leading: 1.55;
+  --measure: 24.2em; /* at most 65 characters of IM Fell English (measured) */
+
+  /* Space */
+  --square: clamp(0.5rem, 2.2vw, 1.75rem); /* cloth showing round the page */
+  --gap: 2.75rem;
+  --margin-note: 13rem;
+
+  /* The fore-edge */
+  --edge-w: 56px;
+  --leaves: 80;   /* how many leaves edge.js makes */
+  --turn: 0.075;  /* share of the whole scroll one leaf takes to turn */
+  --tilt: 72deg;  /* how far a leaf tips away while turning */
+  --lift: 7px;    /* how far it stands out from the stack */
+  --shade: 0.5;   /* how dark a leaf gets edge-on to the light */
+  --glint: 0.75;  /* how bright the gilt flashes as it starts to move */
+  --art-x: 52%;   /* which vertical band of the painting the edge shows */
+}
+
+/* "Read by lamp": the cloth darkens, the page stays paper, dimmed. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cloth: #0F2523;
+    --rag: #C9CEC9;
+    --rubric: #9E2214; /* darkened so links keep AA contrast on the dimmer page */
+  }
+}
+
+@media (max-width: 44rem) {
+  :root {
+    --edge-w: 14px;
+    --lift: 3px;
+    --gap: 0px; /* keep the unit: a bare 0 inside calc() voids the whole rule */
+  }
+}

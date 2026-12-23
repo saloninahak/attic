@@ -1,0 +1,216 @@
+/* The fore-edge: a stack of leaves beside the page.
+   Closed leaves show gilt. As the reader passes a leaf it tips away from the
+   light, flashes, goes dark edge-on, and comes back showing its slice of the
+   painting. The few leaves caught mid-turn mark where you are, like a thumb
+   holding the pages open.
+
+   Two motion paths draw the same thing:
+   - "timeline": CSS scroll-driven animations, one per leaf, run by the browser.
+   - "script": edge.js writes one number, --progress, and calc() below derives
+     every leaf from it. Its curves copy the keyframes exactly.
+   Only transform and opacity ever change. */
+
+/* Registered as numbers, so each leaf's values are computed once per style
+   pass and inherited as numbers, not substituted as text wherever used. */
+@property --progress { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --start { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --t { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --arc { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --dim { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+.edge {
+  /* As tall as the window, less the cloth above and below. The small viewport
+     height keeps it clear of a phone's toolbar. */
+  position: sticky;
+  top: var(--square);
+  align-self: start;
+  width: var(--edge-w);
+  height: calc(100vh - 2 * var(--square));
+  height: calc(100svh - 2 * var(--square));
+  display: flex;
+  flex-direction: column;
+  /* The dark you see between leaves when they lift. */
+  background: var(--hollow);
+  /* The edge holds no text; its colour carries the gilt to edge.js, which
+     reads it back as plain rgb() whatever format the token is written in. */
+  color: var(--orpiment);
+  /* It is the scrollbar: grab it with a mouse; on touch, a swipe that starts
+     here still scrolls the page (edge.js only takes taps). */
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* While scrubbing, keep the grabbing hand wherever the pointer wanders. */
+.edge-dragging,
+.edge-dragging * {
+  cursor: grabbing !important;
+}
+
+/* The fore-edge replaces the browser's scrollbar, so that one is hidden.
+   Only where scripts run (edge.js builds the edge), and never in Windows
+   high-contrast mode, where people rely on the system's own controls.
+   Hidden from the first paint, so the page doesn't shift sideways later. */
+@media (scripting: enabled) and (not (forced-colors: active)) {
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Without JavaScript there are no leaves; show plain cloth, not a dark bar. */
+.edge:not([data-drive]) {
+  visibility: hidden;
+}
+
+.leaf {
+  /* Where this leaf's turn starts, as a share of the whole scroll. Leaf 0 starts
+     at the top; the last one finishes exactly at the bottom. */
+  --start: calc(var(--i) / (var(--leaves) - 1) * (1 - var(--turn)));
+
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  /* Each leaf runs 1px under the next: padding out, margin back in. Leaves
+     meet at fractional pixels, and without the overlap the dark backing
+     shows through there as fine lines across the gilt and the painting. */
+  box-sizing: content-box;
+  padding-bottom: 1px;
+  margin-bottom: -1px;
+  background-color: var(--rag);
+  background-image: url("../art/painting.jpg");
+  background-image: image-set(url("../art/painting.avif") type("image/avif"),
+                              url("../art/painting.jpg") type("image/jpeg"));
+  background-repeat: no-repeat;
+  /* The painting is placed against the content box, so the overlap doesn't
+     shift it; it is as tall as the whole edge and each leaf shows its slice. */
+  background-origin: content-box;
+  background-clip: border-box;
+  background-size: auto calc(var(--leaves) * 100%);
+  background-position: var(--art-x) calc(var(--i) / (var(--leaves) - 1) * 100%);
+  /* Fine line where one opened leaf meets the one above, as on a fanned book. */
+  box-shadow: inset 0 1px 0 rgb(27 32 51 / 0.1);
+  transform: perspective(320px) translateX(0) rotateX(0deg);
+}
+
+/* The last leaf has nothing below it to run under. */
+.leaf:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.edge[data-art="grid"] .leaf {
+  background-image: url("../art/calibration.svg");
+}
+
+/* Gilt. Each leaf is a slightly different gold (--gilt, mixed once by
+   edge.js from --orpiment), so the closed edge reads as many pages, not one
+   painted bar. No line between gilt leaves: a gilded edge is burnished into
+   one surface, and the pages only show once they part. */
+.leaf::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--gilt, var(--orpiment));
+}
+
+/* The flash of light off the gilt as a leaf starts to move: a pale gold laid
+   over the leaf. (A blend mode looks a touch richer but costs a compositing
+   layer per leaf, which a mid-range phone feels.) */
+.leaf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #FFE8A3;
+  opacity: 0;
+}
+
+/* Path 1: the browser runs it, off the main thread where it can. */
+@supports (animation-timeline: scroll()) {
+  .edge[data-drive="timeline"] .leaf {
+    animation: leaf-turn 1ms linear both;
+    animation-timeline: scroll(root block);
+    animation-range: calc(var(--start) * 100%) calc((var(--start) + var(--turn)) * 100%);
+  }
+
+  .edge[data-drive="timeline"] .leaf::before {
+    animation: gilt-off 1ms linear both;
+    animation-timeline: scroll(root block);
+    animation-range: calc(var(--start) * 100%) calc((var(--start) + var(--turn)) * 100%);
+  }
+
+  .edge[data-drive="timeline"] .leaf::after {
+    animation: glint 1ms linear both;
+    animation-timeline: scroll(root block);
+    animation-range: calc(var(--start) * 100%) calc((var(--start) + var(--turn)) * 100%);
+  }
+}
+
+/* Tilt and lift rise to the middle of the turn and fall back. The shade waits
+   until the glint has passed (25%), so the gilt flashes at full brightness
+   and only then darkens as it goes edge-on. */
+@keyframes leaf-turn {
+  0%, 100% {
+    transform: perspective(320px) translateX(0) rotateX(0deg);
+  }
+  0%, 25%, 75%, 100% {
+    opacity: 1;
+  }
+  50% {
+    transform: perspective(320px) translateX(var(--lift)) rotateX(var(--tilt));
+    opacity: calc(1 - var(--shade));
+  }
+}
+
+/* The gilt goes while the leaf is nearly edge-on, so the swap is never seen. */
+@keyframes gilt-off {
+  0%, 49.5% { opacity: 1; }
+  50.5%, 100% { opacity: 0; }
+}
+
+@keyframes glint {
+  0% { opacity: 0; }
+  25% { opacity: var(--glint); }
+  45%, 100% { opacity: 0; }
+}
+
+/* Path 2: edge.js sets --progress (0 to 1) on .edge. --t is this leaf's own
+   progress through its turn. --arc rises 0 to 1 and falls back (tilt, lift);
+   --dim does the same between 25% and 75% (shade). Same curves as above. */
+.edge[data-drive="script"] .leaf {
+  --t: clamp(0, (var(--progress, 0) - var(--start)) / var(--turn), 1);
+  --arc: min(var(--t) * 2, 2 - var(--t) * 2);
+  --dim: clamp(0, min((var(--t) - 0.25) * 4, (0.75 - var(--t)) * 4), 1);
+  transform: perspective(320px)
+             translateX(calc(var(--arc) * var(--lift)))
+             rotateX(calc(var(--arc) * var(--tilt)));
+  opacity: calc(1 - var(--dim) * var(--shade));
+}
+
+.edge[data-drive="script"] .leaf::before {
+  opacity: clamp(0, (0.5 - var(--t)) * 100, 1);
+}
+
+.edge[data-drive="script"] .leaf::after {
+  opacity: calc(var(--glint) * clamp(0, min(var(--t) * 4, (0.45 - var(--t)) * 5), 1));
+}
+
+/* Reduced motion: nothing tilts, lifts or flashes. Slices simply appear. */
+@media (prefers-reduced-motion: reduce) {
+  .edge[data-drive] .leaf {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .edge[data-drive] .leaf::after {
+    animation: none;
+    opacity: 0;
+  }
+}

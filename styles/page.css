@@ -1,0 +1,418 @@
+/* The page: one book lying open on its cloth cover. A single reading column
+   with a wide outer margin for notes, and the fore-edge against the page. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--cloth);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--text-size);
+  line-height: var(--leading);
+  color: var(--iron-gall);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--orpiment) 55%, transparent);
+  color: var(--iron-gall);
+}
+
+/* Book: the page, then the edge, centred on the cloth. */
+.book {
+  display: grid;
+  grid-template-columns: minmax(0, 58rem) var(--edge-w);
+  justify-content: center;
+  padding: var(--square);
+}
+
+.page {
+  background: var(--rag);
+  /* Narrow inner margin, wide outer one that holds the notes. */
+  padding: clamp(3rem, 11vh, 7rem)
+           calc(var(--margin-note) + var(--gap) + 2.5rem)
+           clamp(4rem, 16vh, 10rem)
+           clamp(1.25rem, 5vw, 4.5rem);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.25);
+}
+
+.page > * {
+  max-width: var(--measure);
+}
+
+/* Type */
+h1,
+h2 {
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 2rem + 3vw, 4.2rem);
+  letter-spacing: 0.005em;
+}
+
+.subtitle {
+  margin: 0.4em 0 0;
+  font-style: italic;
+  font-size: 1.12em;
+}
+
+h2 {
+  margin: 0 0 1.4em;
+  font-size: 0.82em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* No automatic hyphenation: Firefox will break inside a ligature (ef-ﬁgy) and
+   leave half a glyph on each line. A ragged right edge does not need it. */
+p {
+  margin: 0;
+  hyphens: manual;
+  text-wrap: pretty;
+  hanging-punctuation: first last;
+}
+
+/* Book paragraphs: indented, no gap between them. */
+p + p {
+  text-indent: 1.4em;
+}
+
+.run-on {
+  text-indent: 0;
+}
+
+em,
+cite {
+  font-style: italic;
+}
+
+a {
+  color: var(--rubric);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 3px;
+}
+
+/* Sections, with plenty of air between them. */
+.opening {
+  margin-top: clamp(2.5rem, 8vh, 5rem);
+}
+
+section {
+  margin-top: clamp(4.5rem, 14vh, 8rem);
+}
+
+/* How to use the edge, set like a printed direction to the reader. */
+.hint {
+  margin-top: 1.1em;
+  text-indent: 0;
+  font-style: italic;
+}
+
+.byline {
+  margin: -0.9em 0 1.8em;
+  font-style: italic;
+}
+
+.epigraph {
+  margin: 0 0 2em 1.4em;
+  font-size: 0.9em;
+}
+
+.epigraph .attribution {
+  text-indent: 0;
+  text-align: right;
+  margin-top: 0.3em;
+}
+
+.verse {
+  margin: 0.9em 0 0.9em 1.4em;
+}
+
+.verse p {
+  text-indent: 0;
+}
+
+/* One line of verse per span; a line too long for the screen hangs its
+   overflow under itself, indented, as printers set verse. The <br>s are for
+   reading with CSS off. */
+.verse .line {
+  display: block;
+  padding-left: 1.4em;
+  text-indent: -1.4em;
+}
+
+.verse br {
+  display: none;
+}
+
+.verse p + p {
+  margin-top: 0.9em;
+}
+
+/* Catchword: the next section's first word, at the foot of this one, the
+   way printers led the reader over the page turn. */
+.catchword {
+  margin-top: 1.1em;
+  text-align: right;
+  text-indent: 0;
+}
+
+/* Margin notes. The manicule points back at the passage it belongs to. */
+.note {
+  float: right;
+  clear: right;
+  width: var(--margin-note);
+  margin-right: calc(-1 * (var(--margin-note) + var(--gap)));
+  font-size: 0.86em;
+  line-height: 1.45;
+}
+
+.note summary {
+  display: inline-flex;
+  gap: 0.35em;
+  align-items: baseline;
+  cursor: pointer;
+  color: var(--rubric);
+  list-style: none;
+}
+
+.note summary::-webkit-details-marker {
+  display: none;
+}
+
+.manicule::before {
+  content: "\261C"; /* ☜, pointing back at the text on its left */
+  font-size: 1.7em;
+  line-height: 0;
+  position: relative;
+  top: 0.12em;
+}
+
+.note-label {
+  font-style: italic;
+}
+
+.note details[open] summary {
+  margin-bottom: 0.4em;
+}
+
+.note p + p {
+  text-indent: 0;
+}
+
+/* Who wrote the note: here, the essay's editor. */
+.note .note-source {
+  margin-top: 0.35em;
+  font-style: italic;
+}
+
+/* Placard: the exhibit's label, set off like one on a museum wall. */
+.placard {
+  margin-left: auto;
+  width: min(100%, 21em);
+  font-size: 0.9em;
+}
+
+.placard h2 {
+  margin-bottom: 0.8em;
+}
+
+/* Maker, title and date, medium: the order of a gallery label. */
+.placard .label {
+  line-height: 1.45;
+}
+
+.placard .actions {
+  margin-top: 1.4em;
+  text-indent: 0;
+}
+
+/* The maker's note, signed. */
+.makers-note .signature {
+  margin-top: 0.9em;
+  text-indent: 0;
+  text-align: right;
+  font-style: italic;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.see {
+  padding: 0.3em 0.9em 0.35em;
+  border: 1px solid var(--rubric);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rubric);
+  cursor: pointer;
+}
+
+.see:hover {
+  background: var(--rubric);
+  color: var(--rag);
+}
+
+/* Colophon */
+.colophon {
+  margin-top: clamp(5rem, 16vh, 9rem);
+  font-size: 0.86em;
+  line-height: 1.5;
+}
+
+/* Who made it, first: the line a colophon has always opened with. */
+.colophon .made {
+  margin-bottom: 1.3em;
+}
+
+.colophon dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.55em 1.4em;
+}
+
+.colophon dt {
+  font-style: italic;
+}
+
+.colophon dd {
+  margin: 0;
+}
+
+/* "See the whole painting" */
+.painting {
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: var(--rag);
+  overscroll-behavior: contain;
+}
+
+.painting[open] {
+  display: grid;
+  place-items: center;
+}
+
+.painting::backdrop {
+  background: color-mix(in srgb, var(--cloth) 94%, black);
+}
+
+.painting figure {
+  margin: 0;
+  padding: 3.25rem 1rem 1rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+}
+
+.painting img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 11rem);
+  max-height: calc(100svh - 11rem);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 36px rgb(0 0 0 / 0.4);
+}
+
+.painting figcaption {
+  max-width: 34em;
+  font-size: 0.8em;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.painting .close {
+  position: fixed;
+  top: 0.75rem;
+  right: 1rem;
+  padding: 0.25em 0.75em;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: var(--rag);
+  cursor: pointer;
+}
+
+/* Too narrow for a margin: notes come inline, so the reading column keeps
+   its width instead of being squeezed to 40 characters. */
+@media (max-width: 56rem) {
+  .page {
+    padding-right: clamp(1rem, 5vw, 4.5rem);
+  }
+
+  .note {
+    float: none;
+    width: auto;
+    margin: 0.7em 0 0.9em;
+  }
+
+  .manicule::before {
+    content: "\261E"; /* ☞, now pointing ahead at the note itself */
+  }
+
+  .placard {
+    width: auto;
+  }
+}
+
+/* Phones: the edge narrows to 14px (tokens.css). */
+@media (max-width: 44rem) {
+  .colophon dl {
+    grid-template-columns: 1fr;
+    gap: 0.1em;
+  }
+
+  .colophon dd + dt {
+    margin-top: 0.6em;
+  }
+}
+
+@media print {
+  html {
+    background: none;
+  }
+
+  .book {
+    display: block;
+    padding: 0;
+  }
+
+  .page {
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .edge,
+  .catchword,
+  .placard .actions {
+    display: none;
+  }
+}

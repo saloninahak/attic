@@ -1,0 +1,22 @@
+Art and text
+
+art/painting.avif, art/painting.jpg
+  Utagawa Hiroshige, "Wren and Chrysanthemums", mid-1830s, colour woodblock
+  print, 38.2 x 12.8 cm. The Cleveland Museum of Art, accession 1921.1277.
+  The museum releases this image under CC0 1.0
+  (https://creativecommons.org/publicdomain/zero/1.0/).
+  Record: https://clevelandart.org/art/1921.1277
+  Prepared for the edge by tools/prepare_art.py: paper border trimmed,
+  resized to 1800 px tall, saved as AVIF and JPEG. No other changes.
+
+The reading in index.html
+  Charles Lamb, "Detached Thoughts on Books and Reading", The London
+  Magazine, July 1822, with a note by E. V. Lucas from his 1903 edition.
+  Public domain. Text from Project Gutenberg eBook 10343.
+
+art/calibration.svg
+  A numbered test grid made by tools/make_calibration.py. Covered by the
+  code licence (MIT), see LICENSE.
+
+The typeface in fonts/ is under the SIL Open Font License 1.1, see
+fonts/OFL.txt.
