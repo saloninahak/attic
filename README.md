@@ -12,7 +12,7 @@ Made with lots of urge to create by [@saloninahak](https://saloninahak.framer.we
 
 ## See it
 
-Open `index.html` in a current browser. There is no build step and no server.
+Live at [fore-edge.vercel.app](https://fore-edge.vercel.app). To run it yourself, open `index.html` in a current browser: there is no build step and no server.
 
 - Scroll as usual, or use the gilt edge as you would a scrollbar: click a leaf to go there, drag to move through the text, tap on a phone.
 - **See the whole painting**, near the end, shows the print in full.
@@ -34,7 +34,7 @@ Open `index.html` in a current browser. There is no build step and no server.
 - The edge is the page's scrollbar, and the browser's own is hidden. Keys, wheel and touch scroll the page as always. In Windows high-contrast mode the browser's scrollbar returns.
 - With reduced motion, nothing tilts or flashes: the slices simply appear. In dark mode the page is read by lamp.
 - The look is "The Bindery": IM Fell English, book cloth, rag paper, iron gall ink, rubric red and orpiment gold, with catchwords at the foot of each section, a manicule in the margin and a colophon at the end.
-- Measured at release: Lighthouse mobile 98 to 100 in every category, a first load of about 330 KB, WCAG AA contrast in both themes, no visible layout shift.
+- Measured on the live site at release: Lighthouse mobile 97 for performance (median of five runs) and 100 for accessibility, best practices and SEO, a first load of about 330 KB, WCAG AA contrast in both themes, no visible layout shift.
 
 ## Make it yours
 

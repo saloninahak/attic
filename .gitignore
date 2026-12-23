@@ -1,3 +1,7 @@
 # Development only: the test harness, its screenshots and the build notes.
 # Not part of the site, so it never goes into the published repository.
 dev/
+
+# Written by the Vercel CLI: this folder's link to its Vercel project, and local tokens.
+.vercel
+.env*
