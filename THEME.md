@@ -67,7 +67,7 @@ Contrast, measured with the WCAG 2 formula by `tools/contrast.py`:
 ## Layout
 
 - One object on its surround, with room round it. 8 to 28px of cloth shows round the page (`--square`).
-- Every page opens the same way: the running head ("Attic", which leads home, and "A cabinet of dead interfaces"), then the drawer's number, its title and the object's name. The contents page is the title page: no running head, the cabinet's name a step larger, and a short story of why Attic is here before the cabinet.
+- Every page opens the same way: the running head ("Attic", which leads home, and "A cabinet of dead interfaces"), then the drawer's number, its title and the object's name. The contents page is the title page: no running head, the cabinet's name a step larger, and a short signed note from the maker on why Attic is here, before the cabinet.
 - On a drawer's page the maker's note comes next, straight under the title, so a first visit knows what the drawer is before meeting the object or the text it is shown with.
 - Every page ends the same way: the colophon, centred as at the end of a book, then the running foot, with the way back on the left and the next drawer on the right. On a wide screen a placard hangs by its object, as drawer two's does under the tray.
 - Drawer one's page sits off-centre with a wide outer margin (13rem) for notes, and the fore-edge against it. Below 56rem the notes come inline.

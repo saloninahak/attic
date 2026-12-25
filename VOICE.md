@@ -77,13 +77,14 @@ Drafts, written during the build and waiting for @saloninahak to keep or replace
 
 | Where | Line |
 |---|---|
-| Contents page, the story, written at your request | Every house has an attic: the room under the roof where things go when we stop using them but cannot bear to throw them away. |
-| | The screen has things like that. The scrollbar and the progress bar still do their work every day, and hardly anyone looks at them any more. Year by year they grow thinner, or hide, or turn into a spinning wheel. Before them, the edge of a book told you how far you had read. |
-| | Attic is a small corner of the internet where I keep them. Each drawer holds one dead interface, made into one real object that does its whole job. Come in. Take your time. (The last two sentences are from THEME.md and "Welcome", above.) |
-| Contents page, drawer one's line | Read, and a hidden painting appears. |
-| Contents page, drawer two's line | Wait, and a marbled sheet appears. |
-| Contents page, drawer three | Nothing here yet. I'm still making it. (From "Empty", above.) |
-| Contents page, shared on social sites | Every house has an attic: the room under the roof where things go when we stop using them but cannot bear to throw them away. |
+| Contents page, why Attic is here, written at your request in the words of drawer one's maker's note (its first and last lines are yours), signed @saloninahak | Attic is one of my passion projects as a designer and developer. |
+| | Scrollbars and progress bars do a useful job every day and are rarely treated as anything worth looking at. I call them dead interfaces. This is where I keep them, as an attic keeps old things too good to throw away. |
+| | In each drawer I've remade one of them with a craft from old books: the scrollbar as a painting hidden on a book's edge, the progress bar as a sheet of marbled paper. |
+| | It is a gift: free to use, learn from and remake. Plain files that open in a browser without a build step or a service, built to outlast us. |
+| Contents page, drawer one's line | Read, and I'll show you a hidden painting. |
+| Contents page, drawer two's line | Wait, and I'll pour you a marbled sheet. |
+| Contents page, drawer three, from your "coming soon" or "in making" | In the making. |
+| Contents page, shared on social sites | Scrollbars and progress bars do a useful job every day and are rarely treated as anything worth looking at. In each drawer I've remade one of them with a craft from old books. |
 | Drawer two, opening | Suminagashi, floating ink, is one of the oldest ways of marbling paper. Ink and clear water are touched to still water in turn, and rings of ink open out across it. A breath bends them. A sheet of paper laid on the water lifts the pattern, and no two sheets are ever the same. |
 | Drawer two, opening | Our progress bar is that tray. Each drop lands as the page loads. When everything has arrived, a sheet is laid on the water and lifted. You have not watched a bar fill. You have made a sheet of marbled paper by waiting. |
 | Drawer two, placard medium | HTML, CSS and JavaScript, after Aubrey Jaffer's mathematics of marbling |

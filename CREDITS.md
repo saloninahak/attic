@@ -38,5 +38,5 @@ The pages' colophons credit only what each page shows of other people's work: dr
 
 ## Attic: the contents page
 
-- **The words.** The story of why Attic is here, and the one line on each drawer, were drafted by Kiro at @saloninahak's request, in the voice of `VOICE.md`, for her to keep or change. So were drawer two's maker's note, in drawer one's words, and drawer one's line on the essay ("Something to read while you scroll").
+- **The words.** The note on why Attic is here, written in the words of drawer one's maker's note, and the one line on each drawer were drafted by Kiro at @saloninahak's request, in the voice of `VOICE.md`, for her to keep or change. So were drawer two's maker's note, in drawer one's words, and drawer one's line on the essay ("Something to read while you scroll").
 - **The chest.** Drawn in CSS: black lacquer like drawer two's tray, with no image in it. Each drawer is lettered in gold in IM Fell English, as a binder letters a cover, inside a double fillet; the empty drawer's lettering is blind, pressed but not yet gilded. Drawer one holds a book in drawer one's green cloth with its gilt edge. Drawer two holds a sheet from the tray: `drawers/marbling/specimen.webp`, a band of sheet No. 7 seen lying flat.

@@ -121,9 +121,17 @@ a {
   max-width: var(--measure);
 }
 
-/* Why Attic is here, told before anything is shown. */
+/* Why Attic is here, told before anything is shown, and signed as each
+   drawer's maker's note is. */
 .opening {
   margin-top: clamp(2.5rem, 8vh, 5rem);
+}
+
+.opening .signature {
+  margin-top: 0.9em;
+  text-indent: 0;
+  text-align: right;
+  font-style: italic;
 }
 
 /* ---- How every page ends (drawer one's and drawer two's too): the
