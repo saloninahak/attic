@@ -16,7 +16,9 @@
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="icons/touch-icon.png">
   <link rel="preload" href="fonts/shippori-mincho-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/im-fell-english-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="attic.css">
+  <script src="attic.js" defer></script>
 </head>
 <body>
 <div class="book">
@@ -26,40 +28,59 @@
       <p class="subtitle">A cabinet of dead interfaces.</p>
     </header>
 
-    <p class="lede">Each drawer holds one dead interface, made into one real object that does its whole job.</p>
-
-    <section class="contents" aria-labelledby="contents-title">
-      <h2 id="contents-title">Contents</h2>
-      <ol class="drawers">
-        <li>
-          <a class="drawer" href="drawers/fore-edge/">
-            <span class="specimen edge" aria-hidden="true"></span>
-            <span class="words">
-              <span class="number">Drawer one · the scrollbar</span>
-              <span class="name">Fore-edge</span>
-              <span class="what">A scrollbar made of paper leaves that uncovers a hidden painting as you read.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="drawer" href="drawers/marbling/">
-            <span class="specimen marbled" aria-hidden="true"></span>
-            <span class="words">
-              <span class="number">Drawer two · the progress bar</span>
-              <span class="name">The Marbling Tray</span>
-              <span class="what">Ink floated on water while you wait, and at the end a sheet of marbled paper to keep.</span>
-            </span>
-          </a>
-        </li>
-        <li class="empty">
-          <span class="specimen" aria-hidden="true"></span>
-          <span class="words">
-            <span class="number">Drawer three</span>
-            <span class="what">Nothing here yet. I’m still making it.</span>
-          </span>
-        </li>
-      </ol>
+    <!-- The contents are the cabinet itself: a lacquered chest with a
+         drawer for each dead interface, each labelled. A drawer with
+         something in it stands a little open. On a phone it comes straight
+         after the title, as drawer two's tray does. -->
+    <section class="plate" aria-labelledby="contents-title">
+      <h2 id="contents-title" class="visually-hidden">Contents</h2>
+      <div class="cabinet">
+        <ol class="drawers">
+          <li class="drawer one">
+            <a href="drawers/fore-edge/">
+              <span class="inside" aria-hidden="true"><span class="contents"><span class="volume"></span></span></span>
+              <span class="front">
+                <span class="pull" aria-hidden="true"></span>
+                <span class="label">
+                  <span class="number">Drawer one · the scrollbar</span>
+                  <span class="name">Fore-edge</span>
+                  <span class="what">A scrollbar made of paper leaves that uncovers a hidden painting as you read.</span>
+                </span>
+                <span class="pull" aria-hidden="true"></span>
+              </span>
+            </a>
+          </li>
+          <li class="drawer two">
+            <a href="drawers/marbling/">
+              <span class="inside" aria-hidden="true"><span class="contents"><span class="sheet"></span></span></span>
+              <span class="front">
+                <span class="pull" aria-hidden="true"></span>
+                <span class="label">
+                  <span class="number">Drawer two · the progress bar</span>
+                  <span class="name">The Marbling Tray</span>
+                  <span class="what">Ink floated on water while you wait, and at the end a sheet of marbled paper to keep.</span>
+                </span>
+                <span class="pull" aria-hidden="true"></span>
+              </span>
+            </a>
+          </li>
+          <li class="drawer three">
+            <div class="shut">
+              <span class="front">
+                <span class="pull" aria-hidden="true"></span>
+                <span class="label">
+                  <span class="number">Drawer three</span>
+                  <span class="what">Nothing here yet. I’m still making it.</span>
+                </span>
+                <span class="pull" aria-hidden="true"></span>
+              </span>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
+
+    <p class="lede">Each drawer holds one dead interface, made into one real object that does its whole job.</p>
 
     <footer class="colophon">
       <p class="made">Made with lots of urge to create by <a href="https://saloninahak.framer.website" rel="author">@saloninahak</a>.</p>

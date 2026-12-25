@@ -62,12 +62,13 @@ To run it yourself, serve the folder and open it in a current browser, for examp
 ## Files
 
 ```
-index.html               Attic: the contents
-attic.css                the contents page's colours, type and layout
+index.html               Attic: the contents, a lacquered chest with a drawer for each
+attic.css                the contents page: its colours and type, and the chest
+attic.js                 keeps an opened drawer out while its page loads
 drawers/fore-edge/       drawer one: index.html, styles/, scripts/, art/
 drawers/marbling/        drawer two: index.html, tray.css, ink.js (the maths),
                          water.js (the drawing), tray.js (the timing and the page),
-                         specimen.webp (a sheet it made, for the contents page)
+                         specimen.webp (a sheet it made, lying in its drawer on the contents page)
 fonts/                   IM Fell English, Shippori Mincho's Latin, and their licences
 icons/                   the tab and home-screen icons
 tools/                   preparing the painting, the grid, the colours, the icons and the font

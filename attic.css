@@ -1,6 +1,9 @@
-/* Attic: the cabinet's front page, its contents. One page of washi on the
-   clay floor, in the Quiet House's colours and type (THEME.md). Each drawer
-   is listed with a specimen of what it holds. */
+/* Attic: the cabinet's front page. A page of washi on the clay floor, in
+   the Quiet House's colours and type (THEME.md), and on it the cabinet
+   itself, lacquered black like drawer two's tray: a chest with a drawer
+   for each dead interface, each labelled. The contents are the cabinet.
+   A drawer with something in it stands a little open, and comes out
+   further under the pointer or the focus. */
 
 @font-face {
   font-family: "Shippori Mincho";
@@ -10,7 +13,17 @@
   font-display: swap;
 }
 
-/* Local fallbacks scaled to Shippori Mincho's Latin, as in drawer two. */
+/* Drawer one's label is printed in drawer one's type. */
+@font-face {
+  font-family: "IM Fell English";
+  src: url("fonts/im-fell-english-roman.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Local fallbacks scaled to the real faces, so nothing moves when they
+   arrive. Numbers from tools/fallback_metrics.py, as in the drawers. */
 @font-face {
   font-family: "Shippori fallback";
   src: local("Georgia");
@@ -29,27 +42,68 @@
   line-gap-override: 0%;
 }
 
+@font-face {
+  font-family: "Fell fallback";
+  src: local("Georgia");
+  size-adjust: 92.7%;
+  ascent-override: 97.6%;
+  descent-override: 39.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fell fallback times";
+  src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 101.7%;
+  ascent-override: 89%;
+  descent-override: 35.7%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light dark;
+
+  /* The Quiet House */
   --clay: #B9A48C;
   --washi: #E8E4DA;
   --sumi: #262422;
   --indigo: #2F4858;
-  --moss: #4F5A41;
   --gold-seam: #B08D45;
-  --orpiment: #E3B21C; /* drawer one's gilt, for its specimen */
   --shadow: color-mix(in srgb, var(--clay) 22%, black);
+
+  /* Drawer one's materials, for its label and the book in its drawer */
+  --cloth: #1F4A45;
+  --rag: #E9EDEA;
+  --iron-gall: #1B2033;
+  --rubric: #B32A1B;
+  --orpiment: #E3B21C;
+
+  /* The cabinet: black lacquer, and the dark inside it */
+  --lacquer: var(--sumi);
+  --hollow: #0D0C0B;
+
+  /* Type */
   --font: "Shippori Mincho", "Shippori fallback", "Shippori fallback times", serif;
-  --text-size: clamp(1.25rem, 1.12rem + 0.42vw, 1.4rem);
+  --fell: "IM Fell English", "Fell fallback", "Fell fallback times", serif;
+  --text-size: clamp(1.25rem, 1.12rem + 0.42vw, 1.4rem); /* 20px to 22.4px */
   --leading: 1.55;
   --measure: 25em;
-  --square: clamp(0.5rem, 2.2vw, 1.75rem);
+
+  /* Space */
+  --square: clamp(0.5rem, 2.2vw, 1.75rem); /* floor showing round the page */
+
+  /* Motion: slow and settling, as in THEME.md */
+  --settle: 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* A room lit by one lamp. */
 @media (prefers-color-scheme: dark) {
   :root {
     --clay: #1C1917;
     --washi: #CFC8BA;
+    --cloth: #0F2523;
+    --rag: #C9CEC9;
+    --rubric: #9E2214;
   }
 }
 
@@ -93,10 +147,19 @@ a {
   outline-offset: 3px;
 }
 
-/* The page, lying flat: a hairline edge and a small shadow. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The page, lying flat on the floor: a hairline edge and a small shadow. */
 .book {
   display: grid;
-  grid-template-columns: minmax(0, 52rem);
+  grid-template-columns: minmax(0, 76rem);
   justify-content: center;
   padding: var(--square);
   min-height: 100vh;
@@ -105,7 +168,7 @@ a {
 
 .page {
   background: var(--washi);
-  padding: clamp(3rem, 12vh, 7rem) clamp(1.25rem, 6vw, 5rem) clamp(3rem, 10vh, 6rem);
+  padding: clamp(2.5rem, 8vh, 5.5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(2rem, 6vh, 3.5rem);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.25);
 }
 
@@ -116,132 +179,432 @@ h2 {
   text-wrap: balance;
 }
 
-/* A title page: the name large and alone, with room round it. */
-h1 {
-  margin: 0;
-  font-size: clamp(3.2rem, 2.2rem + 5vw, 6rem);
-  letter-spacing: 0.01em;
-}
-
-.subtitle {
-  margin: 0.35em 0 0;
-  font-size: 1.12em;
-}
-
-.lede {
-  max-width: var(--measure);
-  margin: clamp(2.5rem, 9vh, 5rem) 0 0;
-  text-wrap: pretty;
-}
-
-h2 {
-  margin: 0 0 1.6em;
-  font-size: 0.82em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 p {
   margin: 0;
   text-wrap: pretty;
 }
 
-.contents {
-  margin-top: clamp(4rem, 13vh, 7.5rem);
-}
-
-/* Each drawer: its specimen, then its number, name and what it holds. */
-.drawers {
+/* A title page: the name large and alone, with room round it. */
+h1 {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: clamp(2rem, 6vh, 3.25rem);
+  font-size: clamp(3.6rem, 2.3rem + 5.5vw, 7rem);
+  line-height: 1;
+  letter-spacing: 0.005em;
 }
 
-.drawer,
-.empty {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0 clamp(1.25rem, 3vw, 2.25rem);
-  align-items: start;
-  color: inherit;
-  text-decoration: none;
+.subtitle {
+  margin: 0.45em 0 0;
+  font-size: 1.12em;
 }
 
-.words {
-  display: grid;
-  gap: 0.15em;
-  max-width: var(--measure);
-}
-
-.number {
-  font-size: 0.72em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.name {
-  font-size: 1.5em;
-  line-height: 1.2;
-  color: var(--indigo);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
-  text-decoration-color: transparent;
-}
-
-.drawer:hover .name {
-  text-decoration-color: currentColor;
-}
-
-.what {
-  margin-top: 0.2em;
-}
-
-.empty {
-  color: color-mix(in srgb, var(--sumi) 72%, var(--washi));
-}
-
-/* Specimens: a sliver of what each drawer holds, the size of a label. */
-.specimen {
-  display: block;
-  width: 4.5rem;
-  aspect-ratio: 3 / 4;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
-}
-
-/* Drawer one: the painted fore-edge, a strip of the print beside the edge
-   still closed and gilt. */
-.specimen.edge {
-  background: url("drawers/fore-edge/art/painting.jpg") 52% 30% / 260% auto no-repeat;
-  box-shadow: inset -0.45rem 0 0 var(--orpiment), 0 0 0 1px rgb(0 0 0 / 0.08);
-}
-
-/* Drawer two: a sheet from the tray. */
-.specimen.marbled {
-  background: url("drawers/marbling/specimen.webp") center / cover no-repeat, var(--washi);
-}
-
-/* Drawer three: an empty drawer, its outline only. */
-.empty .specimen {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sumi) 30%, transparent);
+.lede {
+  max-width: 22em;
+  margin-top: clamp(1.75rem, 5vh, 3.5rem);
 }
 
 .colophon {
   max-width: var(--measure);
-  margin-top: clamp(4.5rem, 14vh, 8rem);
-  font-size: 0.86em;
+  margin-top: clamp(3.5rem, 10vh, 6rem);
+  font-size: 0.8em;
   line-height: 1.5;
 }
 
 .colophon p + p {
-  margin-top: 0.8em;
+  margin-top: 0.7em;
 }
 
 /* The last line leads into the first drawer, set like a catchword. */
 .turn-over {
-  max-width: var(--measure);
-  margin-top: clamp(3rem, 10vh, 6rem);
+  margin-top: clamp(2rem, 6vh, 3.5rem);
   text-align: right;
+}
+
+/* ---- The cabinet: a chest of black lacquer standing on the page, drawn
+   as if seen from a little above, so a drawer that comes out shows what
+   lies in it over the top of its front. */
+
+.plate {
+  width: min(100%, 30rem);
+  margin: clamp(2.25rem, 6vh, 3.5rem) auto 0;
+  /* room for the top, which overhangs the case, and for the plinth */
+  padding: 0.7rem 0.4rem 1.1rem;
+}
+
+.cabinet {
+  container-type: inline-size;
+  position: relative;
+  padding: 0.7rem 0.7rem 0.75rem;
+  font-size: clamp(0.94rem, 0.86rem + 0.28vw, 1.15rem); /* 15px to 18.4px */
+  line-height: 1.35;
+  background: var(--lacquer);
+  box-shadow:
+    inset 1px 0 0 color-mix(in srgb, var(--washi) 7%, transparent),
+    inset -1px 0 0 rgb(0 0 0 / 0.4);
+}
+
+/* The top: a board a little wider than the case. Its front edge catches
+   the light from above, and it shades the case just under it. */
+.cabinet::before {
+  content: "";
+  position: absolute;
+  inset: -0.7rem -0.4rem auto;
+  height: 0.7rem;
+  background: var(--lacquer);
+  border-radius: 0.18rem 0.18rem 0.05rem 0.05rem;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--washi) 32%, transparent),
+    inset 0 -1px 0 rgb(0 0 0 / 0.55),
+    0 0.3rem 0.4rem -0.2rem rgb(0 0 0 / 0.65);
+}
+
+/* The plinth, set back in its own shadow, and the chest's shadow on the
+   page where it stands. */
+.cabinet::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.45rem -0.75rem;
+  height: 0.75rem;
+  background: color-mix(in srgb, var(--lacquer) 62%, black);
+  box-shadow:
+    inset 0 0.3rem 0.3rem -0.2rem rgb(0 0 0 / 0.6),
+    0 0.45rem 0.6rem -0.35rem color-mix(in srgb, var(--shadow) 95%, transparent);
+}
+
+.drawers {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 0.55rem; /* the rails between the drawers */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A drawer that comes out stands in front of the rail and the drawer
+   below it. `--open` is how far it is out. */
+.drawer {
+  position: relative;
+  --open: 0rem;
+}
+
+.drawer:nth-child(1) { z-index: 3; }
+.drawer:nth-child(2) { z-index: 2; }
+.drawer:nth-child(3) { z-index: 1; }
+
+/* The opening the drawer slides in: dark inside, with a thin gap round
+   the front. */
+.drawer > a,
+.drawer > .shut {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 0.14rem;
+  background: var(--hollow);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* What the drawer holds, seen over the top of its front as it comes out.
+   It moves with the front; the rail above hides the rest. */
+.inside {
+  position: absolute;
+  inset: 0.14rem 0.14rem auto;
+  height: 3rem;
+  overflow: hidden;
+}
+
+.contents {
+  position: absolute;
+  bottom: 100%;
+  transform: translateY(var(--open));
+}
+
+/* In the shadow of the rail above, and of the drawer's own sides. */
+.inside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0.5rem 0.5rem -0.35rem rgb(0 0 0 / 0.75),
+    inset 0.5rem 0 0.45rem -0.4rem rgb(0 0 0 / 0.55),
+    inset -0.5rem 0 0.45rem -0.4rem rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+
+.front {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.55rem, 2.4vw, 1.1rem);
+  height: 100%;
+  padding: 0.85rem clamp(0.55rem, 2.4vw, 1.1rem);
+  background: var(--lacquer);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--washi) 14%, transparent),
+    inset 0 -1px 0 rgb(0 0 0 / 0.45),
+    0 calc(var(--open) * 0.55) calc(var(--open) * 1.1) calc(var(--open) * -0.2) rgb(0 0 0 / 0.7);
+  transform: translateY(var(--open));
+}
+
+/* The front's top edge, lit from above, shows once it is out of the case. */
+.front::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: min(0.2rem, var(--open));
+  background: color-mix(in srgb, var(--lacquer) 80%, var(--washi));
+}
+
+.front,
+.contents {
+  transition: transform var(--settle), box-shadow var(--settle);
+}
+
+/* The label: a slip of paper pasted on the front, never quite square,
+   with a rule printed just inside its edge. */
+.label {
+  --paper: var(--washi);
+  --ink: var(--sumi);
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.18em;
+  width: min(100%, 22em);
+  padding: 0.7em 1.1em 0.8em;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  rotate: var(--tilt, 0deg);
+  box-shadow:
+    inset 0 0 0 0.28em var(--paper),
+    inset 0 0 0 calc(0.28em + 1px) color-mix(in srgb, var(--ink) 32%, var(--paper)),
+    0 0 0 1px rgb(0 0 0 / 0.3);
+}
+
+.number {
+  font-size: 0.66em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.name {
+  font-size: 1.5em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.what {
+  max-width: 24em;
+  margin-top: 0.2em;
+  font-size: 0.84em;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* A pull either side: a turned knob of the same lacquer, lit from above. */
+.pull {
+  width: 0.95rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--lacquer) 86%, var(--washi));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--washi) 34%, transparent),
+    inset 0 -0.2rem 0.25rem rgb(0 0 0 / 0.55),
+    0 0.15rem 0.2rem rgb(0 0 0 / 0.65);
+}
+
+/* Drawer one: a book in green cloth with a gilt edge, lying with its
+   fore-edge to the front. Its label is drawer one's rag paper and type. */
+.one {
+  --open: 0.45rem;
+}
+
+.one .label {
+  --paper: var(--rag);
+  --ink: var(--iron-gall);
+  --tilt: -0.6deg;
+  --ring: var(--rubric);
+  font-family: var(--fell);
+}
+
+.one .name {
+  font-size: 1.65em;
+}
+
+.one .contents {
+  left: 17%;
+  right: 17%;
+  height: 3rem;
+}
+
+/* The top board, foreshortened, then the gilt fore-edge between the
+   boards' edges. */
+.volume {
+  position: absolute;
+  inset: 0;
+  background: var(--cloth);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cloth) 70%, white);
+}
+
+.volume::after {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  right: 0.2rem;
+  bottom: 0.1rem;
+  height: 0.4rem;
+  background: var(--orpiment);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--orpiment) 70%, white),
+    inset 0 -1px 0 color-mix(in srgb, var(--orpiment) 55%, black);
+}
+
+/* Drawer two: a marbled sheet from the tray, lying flat. */
+.two {
+  --open: 0.65rem;
+}
+
+.two .label {
+  --tilt: 0.4deg;
+}
+
+.two .contents {
+  left: 10%;
+  right: 10%;
+  aspect-ratio: 4 / 1;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  background: url("drawers/marbling/specimen.webp") center bottom / 100% 100% no-repeat, var(--washi);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+
+/* Drawer three: shut, and nothing in it yet. */
+.three .label {
+  --ink: color-mix(in srgb, var(--sumi) 72%, var(--washi));
+  --tilt: -0.25deg;
+}
+
+/* A narrow chest, as on a phone: one pull under each label, so the label
+   has the width of the drawer and its words fewer lines. */
+@container (max-width: 24rem) {
+  .drawers {
+    gap: 0.45rem;
+  }
+
+  .front {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: center;
+    gap: 0.6rem;
+    padding: 0.8rem 0.6rem 0.7rem;
+  }
+
+  .front > .pull:first-child {
+    display: none;
+  }
+
+  .pull {
+    width: 0.85rem;
+  }
+
+  .label {
+    padding: 0.65em 0.9em 0.75em;
+  }
+
+  .name {
+    font-size: 1.35em;
+  }
+
+  .one .name {
+    font-size: 1.5em;
+  }
+}
+
+/* Opening a drawer: further out under the pointer or the focus, further
+   still while pressed, and it stays out while its page loads (attic.js). */
+@media (hover: hover) {
+  .drawer > a:hover {
+    --open: 1.6rem;
+  }
+}
+
+.drawer > a:focus-visible {
+  --open: 1.6rem;
+  outline: none;
+}
+
+.drawer > a:active,
+.drawer > a.opening {
+  --open: 2.2rem;
+}
+
+.drawer > a:active .front,
+.drawer > a:active .contents {
+  transition-duration: 250ms;
+}
+
+/* The focus ring sits on the label's paper, in the label's own accent. */
+.drawer > a:focus-visible .label {
+  outline: 2px solid var(--ring, var(--indigo));
+  outline-offset: -0.5em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front,
+  .contents {
+    transition: none;
+  }
+}
+
+/* ---- Wide screens: the title and its words on the left, the cabinet
+   standing to the right, as drawer two's tray does. */
+@media (min-width: 60rem) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(33rem, 46%);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lede {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .colophon {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+  }
+
+  .plate {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    width: 100%;
+    margin: 0;
+  }
+
+  .turn-over {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+}
+
+/* Windows high-contrast mode: the lacquer goes, the words stay. */
+@media (forced-colors: active) {
+  .label {
+    border: 1px solid CanvasText;
+  }
 }
