@@ -100,7 +100,7 @@ Drafts, written during the build and waiting for @saloninahak to keep or replace
 - Em dashes as the source sets them. A × in sizes.
 - No-break spaces hold numbers and initials together: 38.2 × 12.8 cm, E. V. Lucas, eBook 10343.
 - Titles of books, magazines and artworks in italics; essays in quotes.
-- The cabinet is Attic: a capital A in prose, `attic` in addresses and file names. It lives at attic.saloninahak.com. Each drawer keeps its own name: Fore-edge, The Marbling Tray.
+- The cabinet is Attic: a capital A in prose, `attic` in addresses and file names. It lives at atticc.vercel.app. Each drawer keeps its own name: Fore-edge, The Marbling Tray.
 
 ## Labels and alt text
 

@@ -11,7 +11,7 @@ Made with lots of urge to create by [@saloninahak](https://saloninahak.framer.we
 
 ## See it
 
-Live at [attic.saloninahak.com](https://attic.saloninahak.com). The front page is the contents; each drawer's running head leads back to it, and the last line of each drawer leads on to the next.
+Live at [atticc.vercel.app](https://atticc.vercel.app). The front page is the contents; each drawer's running head leads back to it, and the last line of each drawer leads on to the next.
 
 To run it yourself, serve the folder and open it in a current browser, for example with `python -m http.server` and http://localhost:8000. There is no build step. Opening `index.html` straight from disk works too, but Chromium-based browsers then refuse the fonts, so the type falls back to Georgia.
 
