@@ -62,7 +62,7 @@ Drawer one's lines, so the drawers sound alike:
 | Leave the full view | Close |
 | Margin note | a note |
 | Colophon, first line | Made with lots of urge to create by @saloninahak. |
-| Where AI helped | Designed and directed by @saloninahak; written with Kiro, an AI coding assistant. |
+| Where AI helped (now in README and `CREDITS.md`; the colophons keep only what each page borrows) | Designed and directed by @saloninahak; written with Kiro, an AI coding assistant. |
 | Drawer two, while it pours | Still pouring. 37% |
 | Drawer two, honest about its wait | This wait is staged. |
 | Drawer two, at the end | Keep this sheet · Pour another |
@@ -87,7 +87,10 @@ Drafts, written during the build and waiting for @saloninahak to keep or replace
 | Drawer two, opening | Suminagashi, floating ink, is one of the oldest ways of marbling paper. Ink and clear water are touched to still water in turn, and rings of ink open out across it. A breath bends them. A sheet of paper laid on the water lifts the pattern, and no two sheets are ever the same. |
 | Drawer two, opening | Our progress bar is that tray. Each drop lands as the page loads. When everything has arrived, a sheet is laid on the water and lifted. You have not watched a bar fill. You have made a sheet of marbled paper by waiting. |
 | Drawer two, placard medium | HTML, CSS and JavaScript, after Aubrey Jaffer's mathematics of marbling |
-| Drawer two, maker's note | Not written: drawer two has no maker's note until you write one. |
+| Drawer one, a second hint, so the essay reads as the text the edge is shown with | Something to read while you scroll: an essay from 1822. |
+| Drawer two, maker's note, written at your request in drawer one's words: only the name, the drawer's number and the second line are new | Marbling Tray is one of my passion projects as a designer and developer. |
+| | Progress bars ask you to wait and give you nothing to keep. This is the second drawer in a cabinet of dead interfaces. |
+| | It is a gift: free to use, learn from and remake. Plain files that open in a browser without a build step or a service, built to outlast us. |
 
 ## Credits
 

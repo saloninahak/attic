@@ -34,13 +34,28 @@
   /* The edge holds no text; its colour carries the gilt to edge.js, which
      reads it back as plain rgb() whatever format the token is written in. */
   color: var(--orpiment);
-  /* It is the scrollbar: grab it with a mouse; on touch, a swipe that starts
-     here still scrolls the page (edge.js only takes taps). */
+  /* It is the scrollbar: grab it with a mouse, or with a finger on a phone.
+     A finger on the edge drags the edge, not the page (edge.js); a swipe
+     anywhere else on the page scrolls it as usual. */
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: none;
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* On a phone the edge is a narrow 14px, so a fingertip may also take it
+   from the cloth beside it, out to the side of the screen, or from a
+   little of the page's empty margin. Nothing is drawn there. */
+@media (max-width: 44rem) {
+  .edge::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -0.5rem;
+    right: calc(-1 * var(--square));
+  }
 }
 
 /* While scrubbing, keep the grabbing hand wherever the pointer wanders. */

@@ -11,13 +11,14 @@ Made with lots of urge to create by [@saloninahak](https://saloninahak.framer.we
 
 ## See it
 
-Live at [atticc.vercel.app](https://atticc.vercel.app). The front page tells why Attic is here, and its contents are a cabinet: choose a drawer and it comes out, and its page opens. Each drawer's running head leads back, and every page ends with a running foot: the way back on the left, the next drawer on the right.
+Live at [atticc.vercel.app](https://atticc.vercel.app). The front page tells why Attic is here, and its contents are a cabinet: choose a drawer and it comes out, and its page opens. Each drawer's page opens with the maker's note, its running head leads back, and every page ends with a short colophon and a running foot: the way back on the left, the next drawer on the right.
 
 To run it yourself, serve the folder and open it in a current browser, for example with `python -m http.server` and http://localhost:8000. There is no build step. Opening `index.html` straight from disk works too, but Chromium-based browsers then refuse the fonts, so the type falls back to Georgia.
 
 **Drawer one**
 
-- Scroll as usual, or use the gilt edge as you would a scrollbar: click a leaf to go there, drag to move through the text, tap on a phone.
+- Scroll as usual, or use the gilt edge as you would a scrollbar, with a mouse or a finger: click or tap a leaf to go there, or drag along the edge to move through the text.
+- The maker's note comes first; the essay after it is Charles Lamb's, from 1822, there to be read while the edge turns.
 - **See the whole painting**, near the end, shows the print in full.
 - Add `?grid` to the address for numbered test bands in place of the painting, one per leaf. Add `?fallback` for the version older browsers get.
 
@@ -39,7 +40,7 @@ To run it yourself, serve the folder and open it in a current browser, for examp
 
 - The edge is 80 thin leaves. Each shows one horizontal slice of the painting and carries its own gilt, a slightly different gold, so the closed edge reads as many pages.
 - As the reader passes a leaf it tips away from the light, flashes, goes dark edge-on and comes back painted. CSS scroll-driven animations run this; browsers without them get a small script that writes one progress value per frame. Only `transform` and `opacity` change.
-- The edge is the page's scrollbar, and the browser's own is hidden. Keys, wheel and touch scroll the page as always. In Windows high-contrast mode the browser's scrollbar returns.
+- The edge is the page's scrollbar, and the browser's own is hidden. A finger on the edge drags the edge, as a mouse does; on a phone the cloth beside the edge takes a fingertip too, since the edge there is 14px wide. Keys, the wheel and swipes on the page scroll it as always. In Windows high-contrast mode the browser's scrollbar returns.
 - With reduced motion, nothing tilts or flashes: the slices simply appear. In dark mode the page is read by lamp.
 - The look is "The Bindery": IM Fell English, book cloth, rag paper, iron gall ink, rubric red and orpiment gold, with catchwords at the foot of each section, a manicule in the margin and a colophon at the end.
 - Measured on the live site at release: Lighthouse mobile 97 for performance (median of five runs) and 100 for accessibility, best practices and SEO, a first load of about 330 KB, WCAG AA contrast in both themes, no visible layout shift.

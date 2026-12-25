@@ -53,10 +53,11 @@
     edge.dataset.drive = timeline ? "timeline" : "script";
 
     // The edge as a scrollbar. styles/edge.css hides the browser's own.
-    // Mouse: click a leaf to go to that place, or drag along the edge to scrub.
-    // Touch: tap to go there; a swipe that starts on the edge still scrolls the
-    // page as usual, so a stray thumb never sends the reader somewhere else.
-    // Keys, wheel and touch scrolling are the browser's own and untouched.
+    // Mouse, finger or pen: tap or click a leaf to glide to that place, or
+    // drag along the edge to move through the text, the turning leaves
+    // staying under the finger. A finger that slides off sideways before it
+    // has moved up or down does neither. Keys, the wheel, and swipes on the
+    // page itself are the browser's own and untouched.
     const turn = Number.parseFloat(getComputedStyle(edge).getPropertyValue("--turn")) || 0.075;
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -82,17 +83,24 @@
 
     edge.addEventListener("pointerdown", (event) => {
       if (!event.isPrimary || event.button !== 0) return;
-      press = { id: event.pointerId, y: event.clientY, dragging: false };
-      if (event.pointerType === "mouse") {
-        event.preventDefault(); // no text selection while scrubbing
-        edge.setPointerCapture(event.pointerId);
-      }
+      const mouse = event.pointerType === "mouse";
+      // How far it may move and still be a tap: a fingertip wobbles more
+      // than a mouse.
+      press = { id: event.pointerId, x: event.clientX, y: event.clientY, slop: mouse ? 3 : 8, dragging: false, stray: false };
+      if (mouse) event.preventDefault(); // no text selection while scrubbing
+      edge.setPointerCapture(event.pointerId);
     });
 
     edge.addEventListener("pointermove", (event) => {
-      if (!press || event.pointerId !== press.id || event.pointerType !== "mouse") return;
+      if (!press || event.pointerId !== press.id || press.stray) return;
       if (!press.dragging) {
-        if (Math.abs(event.clientY - press.y) < 3) return; // still a click
+        const down = Math.abs(event.clientY - press.y);
+        const across = Math.abs(event.clientX - press.x);
+        if (event.pointerType !== "mouse" && across >= press.slop && across > down) {
+          press.stray = true; // slid off sideways: neither a tap nor a drag
+          return;
+        }
+        if (down < press.slop) return; // still a tap
         press.dragging = true;
         root.classList.add("edge-dragging");
       }
@@ -101,10 +109,10 @@
 
     const release = (event) => {
       if (!press || event.pointerId !== press.id) return;
-      const click = !press.dragging && event.type === "pointerup";
+      const click = !press.dragging && !press.stray && event.type === "pointerup";
       press = null;
       root.classList.remove("edge-dragging");
-      // A click glides there, so the leaves turn in sequence on the way.
+      // A tap or click glides there, so the leaves turn in sequence on the way.
       if (click) goTo(event.clientY, calm.matches ? "auto" : "smooth");
     };
     edge.addEventListener("pointerup", release);

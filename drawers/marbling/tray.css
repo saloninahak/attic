@@ -86,7 +86,7 @@ a {
   --tray-w: min(100%, 34rem, calc((100vh - 16rem) * 0.75));
   --tray-w: min(100%, 34rem, calc((100svh - 16rem) * 0.75));
   background: var(--rag);
-  padding: clamp(3rem, 11vh, 7rem) clamp(1.25rem, 5vw, 4.5rem) clamp(4rem, 16vh, 10rem);
+  padding: clamp(3rem, 11vh, 7rem) clamp(1.25rem, 5vw, 4.5rem) clamp(2.5rem, 9vh, 5.5rem);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.25);
 }
 
@@ -170,9 +170,11 @@ p + .catchword {
   text-indent: 0;
 }
 
-/* The plate: the tray, and under it how far it has got. On a phone it comes
-   straight after the title, where it can be watched; on a wide screen it
-   stands to the right of the text, like a plate facing its page. */
+/* The maker's note comes first, straight under the title, as on drawer
+   one, so a first visit knows what this is before the tray. Then the
+   plate: the tray, and under it how far it has got. On a phone the tray
+   follows the note; on a wide screen it stands to the right of the text,
+   like a plate facing its page. */
 .title {
   max-width: var(--measure);
 }
@@ -192,6 +194,18 @@ section {
   margin-top: clamp(4.5rem, 14vh, 8rem);
 }
 
+header + .makers-note {
+  margin-top: clamp(2.5rem, 8vh, 5rem);
+}
+
+/* The note, signed. */
+.makers-note .signature {
+  margin-top: 0.9em;
+  text-indent: 0;
+  text-align: right;
+  font-style: italic;
+}
+
 /* Wide screens: the words on the left, the tray to the right like a plate
    facing its page, and under the tray its placard, as a label hangs by the
    thing it names. Then the colophon and the running foot across the page. */
@@ -199,6 +213,9 @@ section {
   .page {
     display: grid;
     grid-template-columns: minmax(0, var(--measure)) var(--tray-w);
+    /* The running head; the title and the note, with the tray beside them;
+       the story, with the placard; the colophon; the running foot. The
+       note's row gives, should the tray be the taller. */
     grid-template-rows: auto auto 1fr auto auto auto;
     justify-content: space-between;
     column-gap: clamp(2.5rem, 5vw, 5rem);
@@ -214,9 +231,14 @@ section {
     grid-row: 2;
   }
 
-  .opening {
+  .makers-note {
     grid-column: 1;
     grid-row: 3;
+  }
+
+  .opening {
+    grid-column: 1;
+    grid-row: 4;
   }
 
   .plate {
@@ -441,11 +463,11 @@ button[aria-disabled="true"] {
 }
 
 /* How the page ends, as every page in Attic does: the colophon, centred as
-   at the end of a book, who made it first and then what it is made of,
-   each credit under its italic label; then the running foot. */
+   at the end of a book, who made it first and then only the credits the
+   page owes, each under its italic label; then the running foot. */
 .colophon {
   max-width: min(30em, 100%);
-  margin: clamp(5rem, 16vh, 9rem) auto 0;
+  margin: clamp(4rem, 12vh, 7rem) auto 0;
   font-size: 0.86em;
   line-height: 1.5;
   text-align: center;
@@ -455,12 +477,8 @@ button[aria-disabled="true"] {
   margin-bottom: 1.1em;
 }
 
-.colophon .made {
-  margin: 0 0 1.4em;
-}
-
 .colophon dl {
-  margin: 0;
+  margin: 1.4em 0 0;
 }
 
 .colophon dt {
@@ -485,7 +503,7 @@ button[aria-disabled="true"] {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.6em 1.5em;
-  margin-top: clamp(3.5rem, 11vh, 6.5rem);
+  margin-top: clamp(2.5rem, 8vh, 4.5rem);
   font-size: 0.72em;
   letter-spacing: 0.14em;
   text-transform: uppercase;

@@ -47,7 +47,7 @@ body {
 
 .page {
   background: var(--rag);
-  padding: clamp(3rem, 11vh, 7rem) clamp(1.25rem, 5vw, 4.5rem) clamp(4rem, 16vh, 10rem);
+  padding: clamp(3rem, 11vh, 7rem) clamp(1.25rem, 5vw, 4.5rem) clamp(2.5rem, 9vh, 5.5rem);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.25);
 }
 
@@ -131,7 +131,7 @@ a {
 
 .colophon {
   max-width: min(30em, 100%);
-  margin: clamp(5rem, 16vh, 9rem) auto 0;
+  margin: clamp(4rem, 12vh, 7rem) auto 0;
   font-size: 0.86em;
   line-height: 1.5;
   text-align: center;
@@ -141,14 +141,11 @@ a {
   margin-bottom: 1.1em;
 }
 
-/* Who made it, first: the line a colophon has always opened with. */
-.colophon .made {
-  margin-bottom: 1.4em;
-}
-
-/* Each credit under its italic label, as a short centred block. */
+/* Who made it, first: the line a colophon has always opened with. Then,
+   on a drawer's page, only the credits that page owes, each under its
+   italic label, as a short centred block. */
 .colophon dl {
-  margin: 0;
+  margin: 1.4em 0 0;
 }
 
 .colophon dt {
@@ -173,7 +170,7 @@ a {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.6em 1.5em;
-  margin-top: clamp(3.5rem, 11vh, 6.5rem);
+  margin-top: clamp(2.5rem, 8vh, 4.5rem);
   font-size: 0.72em;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -563,34 +560,48 @@ a {
   }
 }
 
-/* ---- Wide screens: the title and its story on the left, the cabinet
-   standing to the right, as drawer two's tray does; then the colophon and
-   the running foot across the whole page. */
+/* ---- Wide screens: the title, then the story, on the left, and the
+   cabinet standing to the right of the story, centred on it, so the space
+   beside the title stays clear. Then the colophon and the running foot
+   across the whole page. */
 @media (min-width: 60rem) {
   .page {
     display: grid;
     grid-template-columns: minmax(0, var(--measure)) min(31rem, 46%);
-    grid-template-rows: auto 1fr auto auto;
+    /* The title; the story with the cabinet; the colophon, which takes any
+       spare height so that the running foot ends the page; the foot. */
+    grid-template-rows: auto auto 1fr auto;
     justify-content: space-between;
     column-gap: clamp(2.5rem, 5vw, 5rem);
   }
 
+  /* The space over the story moves to the title, so the story's row holds
+     only its lines, and the cabinet centres on them. */
   .title {
     grid-column: 1;
     grid-row: 1;
+    margin-bottom: clamp(2.5rem, 8vh, 5rem);
   }
 
   .opening {
     grid-column: 1;
     grid-row: 2;
+    margin-top: 0;
   }
 
+  /* The chest is usually a little taller than the story, so it reaches as
+     far above the story's first line as below its last. The deep negative
+     margins, equal top and bottom, keep it from stretching the story's row
+     and cancel out, so the centring stays true. The bottom padding is the
+     plinth's height, so the box centred is the chest as seen, from its top
+     board to its plinth. */
   .plate {
     grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: start;
+    grid-row: 2;
+    align-self: center;
     width: 100%;
-    margin: 0;
+    margin: -12rem 0;
+    padding-bottom: 0.75rem;
   }
 
   .colophon {
