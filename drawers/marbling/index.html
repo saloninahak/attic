@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Marbling Tray · Drawer two: the progress bar</title>
+  <meta name="description" content="A progress bar of ink floated on water. When the wait is over, a sheet of paper lifts the pattern, and it is yours to keep. A cabinet of dead interfaces, drawer two.">
+  <meta name="author" content="@saloninahak">
+  <link rel="author" href="https://saloninahak.framer.website">
+  <meta name="theme-color" content="#B9A48C" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1917" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../icons/touch-icon.png">
+  <link rel="preload" href="../../fonts/shippori-mincho-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tray.css">
+  <script src="ink.js" defer></script>
+  <script src="water.js" defer></script>
+  <script src="tray.js" defer></script>
+</head>
+<body>
+<div class="book">
+  <main class="page">
+    <nav class="running-head" aria-label="Attic">
+      <a href="../../">Attic</a>
+      <span>Drawer two: the progress bar</span>
+    </nav>
+
+    <header class="title">
+      <h1>The Marbling Tray</h1>
+      <p class="subtitle">A cabinet of dead interfaces. Drawer two: the progress bar.</p>
+    </header>
+
+    <figure class="plate">
+      <div class="tray" data-tray>
+        <div class="bath">
+          <canvas aria-hidden="true"></canvas>
+          <div class="sheet" data-sheet hidden>
+            <div class="lift-shadow"></div>
+            <div class="turn">
+              <canvas data-side="back" aria-hidden="true"></canvas>
+              <canvas data-side="through" aria-hidden="true"></canvas>
+              <canvas data-side="face" role="img"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figcaption class="under" data-under hidden>
+        <p class="reading" data-reading aria-hidden="true"></p>
+        <progress class="visually-hidden" data-progress max="100" value="0" aria-label="Pouring the sheet" tabindex="-1"></progress>
+        <p class="staged" data-staged hidden>This wait is staged.</p>
+        <p class="actions" data-actions hidden>
+          <button type="button" data-keep>Keep this sheet</button>
+          <button type="button" data-again>Pour another</button>
+        </p>
+        <p class="visually-hidden" role="status" data-status></p>
+      </figcaption>
+    </figure>
+
+    <div class="opening">
+      <p>Suminagashi, floating ink, is one of the oldest ways of marbling paper. Ink and clear water are touched to still water in turn, and rings of ink open out across it. A breath bends them. A sheet of paper laid on the water lifts the pattern, and no two sheets are ever the same.</p>
+      <p>Our progress bar is that tray. Each drop lands as the page loads. When everything has arrived, a sheet is laid on the water and lifted. You have not watched a bar fill. You have made a sheet of marbled paper by waiting.</p>
+      <p class="catchword" aria-hidden="true">Drawer</p>
+    </div>
+
+    <section class="placard" aria-labelledby="placard-title">
+      <h2 id="placard-title">Drawer two: the progress bar</h2>
+      <p class="label"><a href="https://saloninahak.framer.website" rel="author">@saloninahak</a><br>
+        <cite>The Marbling Tray</cite>, 2026<br>
+        HTML, CSS and JavaScript, after Aubrey Jaffer’s mathematics of marbling</p>
+      <p class="catchword" aria-hidden="true">Colophon</p>
+    </section>
+
+    <footer class="colophon">
+      <h2>Colophon</h2>
+      <p class="made">Made with lots of urge to create by <a href="https://saloninahak.framer.website" rel="author">@saloninahak</a>.</p>
+      <dl>
+        <dt>Maths</dt>
+        <dd>The drops, the breath that bends them and the turn of the water follow <a href="https://people.csail.mit.edu/jaffer/Marbling/">Aubrey Jaffer’s mathematical marbling</a>.</dd>
+        <dt>Type</dt>
+        <dd>Shippori Mincho by FONTDASU. SIL Open Font License&nbsp;1.1.</dd>
+        <dt>Code</dt>
+        <dd>Plain HTML, CSS and JavaScript, with no build step, trackers or cookies. Designed and directed by @saloninahak; written with Kiro, an AI coding assistant. MIT licence.</dd>
+      </dl>
+    </footer>
+
+    <nav class="turn-over" aria-label="Next">
+      <a href="../../" aria-label="Back to Attic, all the drawers">Attic</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

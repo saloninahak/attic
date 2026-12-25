@@ -2,7 +2,7 @@
 
 Usage: python tools/prepare_art.py SOURCE [left top right bottom] [max_height]
 The trim values are fractions of the source size, so they survive a re-scan at
-another resolution. Output goes to art/painting.avif and art/painting.jpg.
+another resolution. Output goes to drawers/fore-edge/art/painting.avif and painting.jpg.
 
 The current painting came from the museum's print-size file,
 https://openaccess-cdn.clevelandart.org/1921.1277/1921.1277_print.jpg
@@ -31,8 +31,8 @@ if im.height > max_h:
     im = im.resize((round(im.width * max_h / im.height), max_h), Image.LANCZOS)
 
 os.makedirs("art", exist_ok=True)
-im.save("art/painting.avif", quality=AVIF_Q, speed=4)
-im.save("art/painting.jpg", quality=JPEG_Q, optimize=True, progressive=True)
+im.save("drawers/fore-edge/art/painting.avif", quality=AVIF_Q, speed=4)
+im.save("drawers/fore-edge/art/painting.jpg", quality=JPEG_Q, optimize=True, progressive=True)
 print("size", im.size, "ratio h/w %.4f" % (im.height / im.width))
-for f in ["art/painting.avif", "art/painting.jpg"]:
+for f in ["drawers/fore-edge/art/painting.avif", "drawers/fore-edge/art/painting.jpg"]:
     print(f, os.path.getsize(f) // 1024, "KB")

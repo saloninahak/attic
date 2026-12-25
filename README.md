@@ -1,22 +1,30 @@
-# Fore-edge
+# Attic
 
-*A cabinet of dead interfaces. Drawer one: the scrollbar.*
+*A cabinet of dead interfaces.*
 
-Old books sometimes hid a painting on the edge of their pages. Closed, you saw plain or gilded paper. Fanned open, a landscape appeared. This is called **fore-edge painting**.
+Each drawer holds one dead interface, made into one real object that does its whole job.
 
-Our scrollbar is that edge. A narrow stack of paper leaves runs down the side of the page. As you read, each leaf turns slightly and reveals its strip of a hidden painting. At the bottom, the whole picture is there. You have not filled a bar. You have uncovered an artwork by reading.
-
-Scrollbars do a useful job and are rarely treated as anything worth looking at.
+- **Drawer one, Fore-edge: the scrollbar.** A stack of paper leaves down the side of a book page, which uncovers a hidden painting as you read.
+- **Drawer two, The Marbling Tray: the progress bar.** Ink floated on water while the page loads, and at the end a sheet of marbled paper to keep.
 
 Made with lots of urge to create by [@saloninahak](https://saloninahak.framer.website), designer and developer.
 
 ## See it
 
-Live at [fore-edge.vercel.app](https://fore-edge.vercel.app). To run it yourself, open `index.html` in a current browser: there is no build step and no server.
+Live at [attic.saloninahak.com](https://attic.saloninahak.com). The front page is the contents; each drawer's running head leads back to it, and the last line of each drawer leads on to the next.
+
+To run it yourself, serve the folder and open it in a current browser, for example with `python -m http.server` and http://localhost:8000. There is no build step. Opening `index.html` straight from disk works too, but Chromium-based browsers then refuse the fonts, so the type falls back to Georgia.
+
+**Drawer one**
 
 - Scroll as usual, or use the gilt edge as you would a scrollbar: click a leaf to go there, drag to move through the text, tap on a phone.
 - **See the whole painting**, near the end, shows the print in full.
 - Add `?grid` to the address for numbered test bands in place of the painting, one per leaf. Add `?fallback` for the version older browsers get.
+
+**Drawer two**
+
+- Wait: the wait on this page is staged, 26 seconds, and says so. At the end a sheet is laid on the water and lifted. **Keep this sheet** saves it as a PNG at 200 dots per inch; **Pour another** starts a new one.
+- Add `?seed=48213` (any number from 1 to 99,999) to make that sheet again.
 
 ## What it holds to
 
@@ -27,7 +35,7 @@ Live at [fore-edge.vercel.app](https://fore-edge.vercel.app). To run it yourself
 - **A gift.** Free to use, learn from and remake.
 - **Built to outlast us.** Plain files that open in a browser without a build step or a service.
 
-## How it works
+## Drawer one: how it works
 
 - The edge is 80 thin leaves. Each shows one horizontal slice of the painting and carries its own gilt, a slightly different gold, so the closed edge reads as many pages.
 - As the reader passes a leaf it tips away from the light, flashes, goes dark edge-on and comes back painted. CSS scroll-driven animations run this; browsers without them get a small script that writes one progress value per frame. Only `transform` and `opacity` change.
@@ -36,27 +44,36 @@ Live at [fore-edge.vercel.app](https://fore-edge.vercel.app). To run it yourself
 - The look is "The Bindery": IM Fell English, book cloth, rag paper, iron gall ink, rubric red and orpiment gold, with catchwords at the foot of each section, a manicule in the margin and a colophon at the end.
 - Measured on the live site at release: Lighthouse mobile 97 for performance (median of five runs) and 100 for accessibility, best practices and SEO, a first load of about 330 KB, WCAG AA contrast in both themes, no visible layout shift.
 
-## Make it yours
+**Make it yours**
 
-- **Painting:** `python tools/prepare_art.py your-painting.jpg` writes `art/painting.avif` and `art/painting.jpg`. Tall, narrow pictures suit the edge best. Then update the alt text, caption and credits in `index.html`.
-- **Text:** replace the essay inside `<section class="reading">` in `index.html`.
-- **Colour, type, sizes and the number of leaves:** `styles/tokens.css`. If you change the leaf count, rebuild the test grid with `python tools/make_calibration.py` and check the slices with `?grid`. `python tools/contrast.py` checks the colour pairs.
+- **Painting:** `python tools/prepare_art.py your-painting.jpg` writes `drawers/fore-edge/art/painting.avif` and `painting.jpg`. Tall, narrow pictures suit the edge best. Then update the alt text, caption and credits in `drawers/fore-edge/index.html`.
+- **Text:** replace the essay inside `<section class="reading">` in `drawers/fore-edge/index.html`.
+- **Colour, type, sizes and the number of leaves:** `drawers/fore-edge/styles/tokens.css`. If you change the leaf count, rebuild the test grid with `python tools/make_calibration.py` and check the slices with `?grid`. `python tools/contrast.py` checks the colour pairs.
+
+## Drawer two: how it works
+
+- A seed decides everything: one to three spots where a brush of ink and a brush of clear water touch the water in turn, 60 to 110 times; how much ink the brush still holds, so some rings are black and some grey; slow currents that bend the rings a little as they open; one or two breaths across the water that bend every ring at once; a turn of the water, or two side by side, that winds the rings round each other; and perhaps a small fresh set of rings or two at the end.
+- Each drop pushes all the older ink outward, each current or breath drags it along, and each turn carries it round, by Aubrey Jaffer's mathematics of marbling (`drawers/marbling/ink.js`). An action lands when progress passes its place.
+- `water.js` draws the bath with WebGL 2, every pixel exact: it runs the actions backwards from the newest and stops at the drop whose ink lies there. Edges are smoothed over frames where the ink is still. On paper it adds the cloudiness and fibres of handmade paper. Where WebGL 2 is missing, the ink is drawn as outlines instead, more slowly.
+- For real loading, call `MarblingTray(element, { onDone })` and then `tray.setProgress(loaded / total)`. The tray never holds loading back: if progress runs ahead, the drops follow quickly, and once it reaches 1 they hurry.
+- With reduced motion, the finished pattern simply appears, the percentage counts, and the sheet appears lifted. A hidden tab draws nothing, and the ink carries on from where it was.
+- The look is "The Quiet House" (`THEME.md`): Shippori Mincho, washi, sumi and indigo on a clay floor, with a black lacquer tray. The page has drawer one's parts: running head, catchwords, a placard and a colophon.
 
 ## Files
 
 ```
-index.html            the page
-styles/tokens.css     colours, type, sizes, the edge's settings
-styles/page.css       the page: book layout, type, notes, painting dialog
-styles/edge.css       the fore-edge and its two motion paths
-scripts/edge.js       builds the leaves; makes the edge a scrollbar
-scripts/dialog.js     "See the whole painting" in older browsers
-art/                  the painting and the calibration grid
-fonts/                IM Fell English and its licence
-icons/                the tab and home-screen icons
-tools/                preparing the painting, the grid and the colours
-docs/plan.md          the plan Fore-edge was built from
-docs/brief.md         the build brief
+index.html               Attic: the contents
+attic.css                the contents page's colours, type and layout
+drawers/fore-edge/       drawer one: index.html, styles/, scripts/, art/
+drawers/marbling/        drawer two: index.html, tray.css, ink.js (the maths),
+                         water.js (the drawing), tray.js (the timing and the page),
+                         specimen.webp (a sheet it made, for the contents page)
+fonts/                   IM Fell English, Shippori Mincho's Latin, and their licences
+icons/                   the tab and home-screen icons
+tools/                   preparing the painting, the grid, the colours, the icons and the font
+docs/plan.md             the plan drawer one was built from
+docs/brief.md            drawer one's build brief
+THEME.md, VOICE.md       the look and the words, for every drawer
 ```
 
 ## Credits
@@ -64,14 +81,15 @@ docs/brief.md         the build brief
 - **Made by** [@saloninahak](https://saloninahak.framer.website): idea, design and direction.
 - **Painting:** Utagawa Hiroshige, *Wren and Chrysanthemums*, mid-1830s. The Cleveland Museum of Art, CC0.
 - **Text:** Charles Lamb, "Detached Thoughts on Books and Reading", 1822, with a note by E. V. Lucas, 1903. Public domain.
-- **Type:** IM Fell English by Igino Marini, SIL Open Font License.
-- **Code:** written with Kiro, an AI coding assistant, to the brief in `docs/brief.md`.
+- **Maths of marbling:** Aubrey Jaffer, <https://people.csail.mit.edu/jaffer/Marbling/>.
+- **Type:** IM Fell English by Igino Marini; Shippori Mincho by FONTDASU. Both SIL Open Font License.
+- **Code:** written with Kiro, an AI coding assistant, to @saloninahak's briefs (`docs/brief.md` for drawer one; `THEME.md` and `VOICE.md` since).
 
 More in [CREDITS.md](CREDITS.md).
 
 ## Licences
 
-Code: MIT, see [LICENSE](LICENSE). Painting and text: public domain, see [LICENSE-ART](LICENSE-ART). Type: SIL Open Font License, see [fonts/OFL.txt](fonts/OFL.txt).
+Code: MIT, see [LICENSE](LICENSE). Painting and text: public domain, see [LICENSE-ART](LICENSE-ART). Type: SIL Open Font License, see [fonts/OFL.txt](fonts/OFL.txt) and [fonts/OFL-shippori-mincho.txt](fonts/OFL-shippori-mincho.txt).
 
 ## Later drawers
 

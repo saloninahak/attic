@@ -1,4 +1,4 @@
-"""Write art/calibration.svg: 80 numbered bands, one per leaf.
+"""Write drawers/fore-edge/art/calibration.svg: 80 numbered bands, one per leaf.
 
 Shown with ?grid. If every leaf shows exactly one whole band with its own
 number, the slicing is right. Bands alternate so a seam or an overlap shows.
@@ -26,6 +26,6 @@ svg = (
     + "\n".join(rows)
     + "\n</svg>\n"
 )
-with open("art/calibration.svg", "w", encoding="utf-8", newline="\n") as f:
+with open("drawers/fore-edge/art/calibration.svg", "w", encoding="utf-8", newline="\n") as f:
     f.write(svg)
-print("art/calibration.svg", len(svg), "bytes")
+print("drawers/fore-edge/art/calibration.svg", len(svg), "bytes")

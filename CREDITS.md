@@ -26,3 +26,14 @@ IM Fell English, roman and italic, by Igino Marini, digitised from the Fell Type
 ## Code, and where AI helped
 
 The code (HTML, CSS, JavaScript and the scripts in `tools/`) was written with Kiro, an AI coding assistant, to @saloninahak's plan and brief. Kiro also chose the painting and the text from public-domain sources.
+
+## Drawer two: The Marbling Tray
+
+- **The maths.** The drops, the currents, the breath and the turn of the water follow Aubrey Jaffer's mathematical marbling: a new drop of radius r at C moves every older point P to C + (P − C) · sqrt(1 + r² / |P − C|²), so older ink keeps its area; a comb's tooth drags ink beside it z · u^d along its stroke, d being the distance from the tooth; and his vortex carries ink h from its centre z · u^h round it. <https://people.csail.mit.edu/jaffer/Marbling/> and its page on the mathematics, <https://people.csail.mit.edu/jaffer/Marbling/Mathematics>. The breath is a comb with one broad tooth, and the currents are combs with broad teeth far apart. Our changes: a tooth is given a rounded side, so ink bends round it instead of into a point; near the vortex's centre, where his would spin without end, the water turns together like a disc; and the pictures are drawn by running the same transforms backwards for every pixel.
+- **Type.** Shippori Mincho by FONTDASU, SIL Open Font License 1.1; see `fonts/OFL-shippori-mincho.txt`. Only its Latin is used, cut from the full font with `tools/subset_font.py`.
+- **The sheets.** Every sheet is drawn by the code from its seed: the rings, the currents, the breath and the turn of the water, the paper's cloudiness and fibres, its deckle edge and the stamp. No image goes into them. The specimen on the contents page, `drawers/marbling/specimen.webp`, is a sheet made the same way.
+- **Code.** Written with Kiro, an AI coding assistant, to @saloninahak's brief and theme (`THEME.md`, `VOICE.md`).
+
+## Attic: the contents page
+
+- **The specimens.** Drawer one's is a strip of Hiroshige's print, as above, beside its gilt. Drawer two's is a sheet from the tray.

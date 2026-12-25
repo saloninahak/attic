@@ -178,6 +178,28 @@ section {
   text-indent: 0;
 }
 
+/* The running head: where in the book this page is. "Attic" goes back to
+   the contents. It spans the reading column, measured in its own smaller
+   type. */
+.page > .running-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25em 1.5em;
+  max-width: calc(var(--measure) / 0.72);
+  margin: calc(-1 * clamp(1rem, 6vh, 4rem)) 0 clamp(2.5rem, 8vh, 4.5rem);
+  font-size: 0.72em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* The page's last line leads on to the next drawer, set like a catchword:
+   the first words of the page after. */
+.turn-over {
+  margin-top: clamp(3rem, 10vh, 6rem);
+  text-align: right;
+}
+
 /* Margin notes. The manicule points back at the passage it belongs to. */
 .note {
   float: right;

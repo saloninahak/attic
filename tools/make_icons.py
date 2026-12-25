@@ -1,6 +1,6 @@
 """Write the tab and home-screen icons: a page on book cloth, its fore-edge
 half revealed, one leaf caught mid-turn. Colours are the tokens in
-styles/tokens.css; change them there and here together.
+drawers/fore-edge/styles/tokens.css; change them there and here together.
 
 Usage: python tools/make_icons.py   (writes icons/favicon.svg, favicon-32.png, touch-icon.png)
 """
@@ -28,7 +28,7 @@ out.mkdir(exist_ok=True)
 rects = "\n".join(
     f'  <rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="{c}"/>' for x, y, w, h, c in SHAPES
 )
-svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">\n  <title>Fore-edge</title>\n{rects}\n</svg>\n'
+svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">\n  <title>Attic</title>\n{rects}\n</svg>\n'
 (out / "favicon.svg").write_text(svg, encoding="utf-8", newline="\n")
 
 for name, size in [("favicon-32.png", 32), ("touch-icon.png", 180)]:
