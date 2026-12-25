@@ -4,19 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Attic · A cabinet of dead interfaces</title>
-  <meta name="description" content="A cabinet of dead interfaces. Each drawer holds one, made into one real object that does its whole job.">
+  <meta name="description" content="A cabinet of dead interfaces. Each drawer holds one, made into one real object that does its whole job: the scrollbar, the progress bar.">
   <meta name="author" content="@saloninahak">
   <link rel="author" href="https://saloninahak.framer.website">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Attic · A cabinet of dead interfaces">
   <meta property="og:description" content="Each drawer holds one dead interface, made into one real object that does its whole job.">
-  <meta name="theme-color" content="#B9A48C" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1C1917" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1F4A45" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F2523" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="icons/touch-icon.png">
-  <link rel="preload" href="fonts/shippori-mincho-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/im-fell-english-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/im-fell-english-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="attic.css">
   <script src="attic.js" defer></script>
 </head>
@@ -29,9 +30,8 @@
     </header>
 
     <!-- The contents are the cabinet itself: a lacquered chest with a
-         drawer for each dead interface, each labelled. A drawer with
-         something in it stands a little open. On a phone it comes straight
-         after the title, as drawer two's tray does. -->
+         drawer for each dead interface, its name tooled in gold on the
+         front. A drawer with something in it stands a little open. -->
     <section class="plate" aria-labelledby="contents-title">
       <h2 id="contents-title" class="visually-hidden">Contents</h2>
       <div class="cabinet">
@@ -41,9 +41,10 @@
               <span class="inside" aria-hidden="true"><span class="contents"><span class="volume"></span></span></span>
               <span class="front">
                 <span class="pull" aria-hidden="true"></span>
-                <span class="label">
-                  <span class="number">Drawer one · the scrollbar</span>
-                  <span class="name">Fore-edge</span>
+                <span class="lettering">
+                  <span class="number">Drawer one<span class="visually-hidden">:</span></span>
+                  <span class="name">The scrollbar<span class="visually-hidden">.</span></span>
+                  <span class="work">Fore-edge<span class="visually-hidden">.</span></span>
                   <span class="what">A scrollbar made of paper leaves that uncovers a hidden painting as you read.</span>
                 </span>
                 <span class="pull" aria-hidden="true"></span>
@@ -55,9 +56,10 @@
               <span class="inside" aria-hidden="true"><span class="contents"><span class="sheet"></span></span></span>
               <span class="front">
                 <span class="pull" aria-hidden="true"></span>
-                <span class="label">
-                  <span class="number">Drawer two · the progress bar</span>
-                  <span class="name">The Marbling Tray</span>
+                <span class="lettering">
+                  <span class="number">Drawer two<span class="visually-hidden">:</span></span>
+                  <span class="name">The progress bar<span class="visually-hidden">.</span></span>
+                  <span class="work">The Marbling Tray<span class="visually-hidden">.</span></span>
                   <span class="what">Ink floated on water while you wait, and at the end a sheet of marbled paper to keep.</span>
                 </span>
                 <span class="pull" aria-hidden="true"></span>
@@ -68,8 +70,8 @@
             <div class="shut">
               <span class="front">
                 <span class="pull" aria-hidden="true"></span>
-                <span class="label">
-                  <span class="number">Drawer three</span>
+                <span class="lettering">
+                  <span class="number">Drawer three<span class="visually-hidden">:</span></span>
                   <span class="what">Nothing here yet. I’m still making it.</span>
                 </span>
                 <span class="pull" aria-hidden="true"></span>
@@ -80,15 +82,26 @@
       </div>
     </section>
 
-    <p class="lede">Each drawer holds one dead interface, made into one real object that does its whole job.</p>
+    <div class="opening">
+      <p>Each drawer holds one dead interface, made into one real object that does its whole job.</p>
+      <p class="catchword" aria-hidden="true">Colophon</p>
+    </div>
 
     <footer class="colophon">
+      <h2>Colophon</h2>
       <p class="made">Made with lots of urge to create by <a href="https://saloninahak.framer.website" rel="author">@saloninahak</a>.</p>
-      <p>Plain HTML, CSS and JavaScript, with no build step, trackers or cookies. Designed and directed by @saloninahak; written with Kiro, an AI coding assistant. MIT licence. Each drawer’s colophon credits its art, text and type.</p>
+      <dl>
+        <dt>Type</dt>
+        <dd>IM Fell English, digitised by Igino Marini from the Fell Types. SIL Open Font License&nbsp;1.1.</dd>
+        <dt>Code</dt>
+        <dd>Plain HTML, CSS and JavaScript, with no build step, trackers or cookies. Designed and directed by @saloninahak; written with Kiro, an AI coding assistant. MIT licence.</dd>
+        <dt>Drawers</dt>
+        <dd>Each drawer’s colophon credits its art, text and type.</dd>
+      </dl>
     </footer>
 
     <nav class="turn-over" aria-label="First drawer">
-      <a href="drawers/fore-edge/" aria-label="Open drawer one, Fore-edge">Fore-edge</a>
+      <a href="drawers/fore-edge/" aria-label="Open drawer one, the scrollbar">The scrollbar</a>
     </nav>
   </main>
 </div>

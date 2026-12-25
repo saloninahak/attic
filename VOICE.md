@@ -55,8 +55,8 @@ Drawer one's lines, so the drawers sound alike:
 
 | Where | Line |
 |---|---|
-| Tab title | Fore-edge · Drawer one: the scrollbar |
-| Under the title | A cabinet of dead interfaces. Drawer one: the scrollbar. |
+| Tab title | The scrollbar · Fore-edge · Attic |
+| Over the title, the title, under it | Drawer one · The scrollbar · Fore-edge |
 | How to use it | Scroll as usual, or use the gilt edge as you would a scrollbar. |
 | Show the art whole | See the whole painting |
 | Leave the full view | Close |
@@ -69,8 +69,9 @@ Drawer one's lines, so the drawers sound alike:
 | Drawer two, the stamp | No. 48213 · 24 December 2026 |
 | Drawer two, for screen readers | Pouring the sheet (the progress bar) · Sheet No. 48213 is ready. |
 | Drawer two, the lifted sheet's description | Marbled sheet No. 48213, stamped 24 December 2026: rings of black, grey and indigo ink on pale paper, opening from two spots, bent by two breaths across the water and wound round as the water turned. |
-| Every drawer, the running head | Attic · Drawer two: the progress bar |
-| Every drawer, the last line | the next drawer's name, or Attic, set like a catchword |
+| Every drawer, the running head | Attic · A cabinet of dead interfaces |
+| Every drawer, the last line | the next drawer's interface, or Attic, set like a catchword |
+| Contents page, each drawer's front | Drawer one · The scrollbar · Fore-edge · A scrollbar made of paper leaves that uncovers a hidden painting as you read. |
 
 Drafts, written during the build and waiting for @saloninahak to keep or replace (rule 6):
 
@@ -100,7 +101,8 @@ Drafts, written during the build and waiting for @saloninahak to keep or replace
 - Em dashes as the source sets them. A × in sizes.
 - No-break spaces hold numbers and initials together: 38.2 × 12.8 cm, E. V. Lucas, eBook 10343.
 - Titles of books, magazines and artworks in italics; essays in quotes.
-- The cabinet is Attic: a capital A in prose, `attic` in addresses and file names. It lives at atticc.vercel.app. Each drawer keeps its own name: Fore-edge, The Marbling Tray.
+- The cabinet is Attic: a capital A in prose, `attic` in addresses and file names. It lives at atticc.vercel.app.
+- Each drawer is a chapter, titled by its dead interface, in sentence case: the scrollbar, the progress bar. That comes first and largest. The object made of it keeps its own name and comes second, in italic: Fore-edge, The Marbling Tray.
 
 ## Labels and alt text
 

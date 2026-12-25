@@ -1,10 +1,11 @@
-/* Design tokens for "The Bindery". Every other stylesheet reads from here.
+/* Design tokens for "The Bindery", the house style of all of Attic: the
+   contents and every drawer read their colours, type and sizes from here.
    Colour names come from the binding trade: cloth, rag paper, iron gall ink,
    rubric red and orpiment yellow. */
 
 @font-face {
   font-family: "IM Fell English";
-  src: url("../../../fonts/im-fell-english-roman.woff2") format("woff2");
+  src: url("fonts/im-fell-english-roman.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -12,7 +13,7 @@
 
 @font-face {
   font-family: "IM Fell English";
-  src: url("../../../fonts/im-fell-english-italic.woff2") format("woff2");
+  src: url("fonts/im-fell-english-italic.woff2") format("woff2");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
@@ -73,6 +74,9 @@
   /* The gap between leaves and the shadow under a lifting leaf. */
   --hollow: #0E1512;
 
+  /* Black lacquer: the cabinet on the contents page and drawer two's tray. */
+  --lacquer: #262422;
+
   /* Type */
   --font: "IM Fell English", "Fell fallback", "Fell fallback times", serif;
   --text-size: clamp(1.25rem, 1.12rem + 0.42vw, 1.4rem); /* 20px to 22.4px */
@@ -83,6 +87,9 @@
   --square: clamp(0.5rem, 2.2vw, 1.75rem); /* cloth showing round the page */
   --gap: 2.75rem;
   --margin-note: 13rem;
+
+  /* Motion: slow and settling, easing out (THEME.md) */
+  --settle: 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* The fore-edge */
   --edge-w: 56px;

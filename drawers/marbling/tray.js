@@ -487,7 +487,7 @@
       made = new Date();
       const laying = pours;
       try {
-        await document.fonts.load('16px "Shippori Mincho"');
+        await document.fonts.load('16px "IM Fell English"');
       } catch {
         // The stamp falls back to another serif.
       }
@@ -636,9 +636,11 @@
     function stamp(g, scale, colours) {
       const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(made);
       const lines = [`No. ${seed}`, date];
-      const type = 5; // mm: big enough to read on a screen without a high-density display
+      // mm: big enough to read on a screen without a high-density display.
+      // IM Fell's small letters are short, so it is set a little larger.
+      const type = 5.8;
       g.setTransform(1, 0, 0, 1, 0, 0);
-      g.font = `${type * scale}px "Shippori Mincho", "Shippori fallback", serif`;
+      g.font = `${type * scale}px "IM Fell English", "Fell fallback", serif`;
       const textWidth = Math.max(...lines.map((t) => g.measureText(t).width)) / scale;
       const w = textWidth + 1.25 * type;
       const h = 2 * type * 1.45 + 0.75 * type;

@@ -4,8 +4,8 @@
 
 Each drawer holds one dead interface, made into one real object that does its whole job.
 
-- **Drawer one, Fore-edge: the scrollbar.** A stack of paper leaves down the side of a book page, which uncovers a hidden painting as you read.
-- **Drawer two, The Marbling Tray: the progress bar.** Ink floated on water while the page loads, and at the end a sheet of marbled paper to keep.
+- **Drawer one: the scrollbar.** *Fore-edge*: a stack of paper leaves down the side of a book page, which uncovers a hidden painting as you read.
+- **Drawer two: the progress bar.** *The Marbling Tray*: ink floated on water while the page loads, and at the end a sheet of marbled paper to keep.
 
 Made with lots of urge to create by [@saloninahak](https://saloninahak.framer.website), designer and developer.
 
@@ -48,7 +48,7 @@ To run it yourself, serve the folder and open it in a current browser, for examp
 
 - **Painting:** `python tools/prepare_art.py your-painting.jpg` writes `drawers/fore-edge/art/painting.avif` and `painting.jpg`. Tall, narrow pictures suit the edge best. Then update the alt text, caption and credits in `drawers/fore-edge/index.html`.
 - **Text:** replace the essay inside `<section class="reading">` in `drawers/fore-edge/index.html`.
-- **Colour, type, sizes and the number of leaves:** `drawers/fore-edge/styles/tokens.css`. If you change the leaf count, rebuild the test grid with `python tools/make_calibration.py` and check the slices with `?grid`. `python tools/contrast.py` checks the colour pairs.
+- **Colour, type, sizes and the number of leaves:** `tokens.css`, which every page reads, so a change there changes the whole cabinet. If you change the leaf count, rebuild the test grid with `python tools/make_calibration.py` and check the slices with `?grid`. `python tools/contrast.py` checks the colour pairs.
 
 ## Drawer two: how it works
 
@@ -57,21 +57,22 @@ To run it yourself, serve the folder and open it in a current browser, for examp
 - `water.js` draws the bath with WebGL 2, every pixel exact: it runs the actions backwards from the newest and stops at the drop whose ink lies there. Edges are smoothed over frames where the ink is still. On paper it adds the cloudiness and fibres of handmade paper. Where WebGL 2 is missing, the ink is drawn as outlines instead, more slowly.
 - For real loading, call `MarblingTray(element, { onDone })` and then `tray.setProgress(loaded / total)`. The tray never holds loading back: if progress runs ahead, the drops follow quickly, and once it reaches 1 they hurry.
 - With reduced motion, the finished pattern simply appears, the percentage counts, and the sheet appears lifted. A hidden tab draws nothing, and the ink carries on from where it was.
-- The look is "The Quiet House" (`THEME.md`): Shippori Mincho, washi, sumi and indigo on a clay floor, with a black lacquer tray. The page has drawer one's parts: running head, catchwords, a placard and a colophon.
+- The page is set as every page in Attic is, in drawer one's Bindery (`tokens.css`, `THEME.md`): IM Fell English, rag paper on book cloth, iron gall ink and rubric red, with a running head, catchwords, a placard and a colophon. The tray is black lacquer; its sheet is washi, marbled in sumi and indigo.
 
 ## Files
 
 ```
+tokens.css               the Bindery's colours, type and sizes, read by every page
 index.html               Attic: the contents, a lacquered chest with a drawer for each
-attic.css                the contents page: its colours and type, and the chest
+attic.css                the contents page and the chest
 attic.js                 keeps an opened drawer out while its page loads
 drawers/fore-edge/       drawer one: index.html, styles/, scripts/, art/
 drawers/marbling/        drawer two: index.html, tray.css, ink.js (the maths),
                          water.js (the drawing), tray.js (the timing and the page),
                          specimen.webp (a sheet it made, lying in its drawer on the contents page)
-fonts/                   IM Fell English, Shippori Mincho's Latin, and their licences
+fonts/                   IM Fell English, roman and italic, and its licence
 icons/                   the tab and home-screen icons
-tools/                   preparing the painting, the grid, the colours, the icons and the font
+tools/                   preparing the painting, the grid, the colours, the icons and the fallback fonts
 docs/plan.md             the plan drawer one was built from
 docs/brief.md            drawer one's build brief
 THEME.md, VOICE.md       the look and the words, for every drawer
@@ -83,14 +84,14 @@ THEME.md, VOICE.md       the look and the words, for every drawer
 - **Painting:** Utagawa Hiroshige, *Wren and Chrysanthemums*, mid-1830s. The Cleveland Museum of Art, CC0.
 - **Text:** Charles Lamb, "Detached Thoughts on Books and Reading", 1822, with a note by E. V. Lucas, 1903. Public domain.
 - **Maths of marbling:** Aubrey Jaffer, <https://people.csail.mit.edu/jaffer/Marbling/>.
-- **Type:** IM Fell English by Igino Marini; Shippori Mincho by FONTDASU. Both SIL Open Font License.
+- **Type:** IM Fell English by Igino Marini, SIL Open Font License, on every page.
 - **Code:** written with Kiro, an AI coding assistant, to @saloninahak's briefs (`docs/brief.md` for drawer one; `THEME.md` and `VOICE.md` since).
 
 More in [CREDITS.md](CREDITS.md).
 
 ## Licences
 
-Code: MIT, see [LICENSE](LICENSE). Painting and text: public domain, see [LICENSE-ART](LICENSE-ART). Type: SIL Open Font License, see [fonts/OFL.txt](fonts/OFL.txt) and [fonts/OFL-shippori-mincho.txt](fonts/OFL-shippori-mincho.txt).
+Code: MIT, see [LICENSE](LICENSE). Painting and text: public domain, see [LICENSE-ART](LICENSE-ART). Type: SIL Open Font License, see [fonts/OFL.txt](fonts/OFL.txt).
 
 ## Later drawers
 

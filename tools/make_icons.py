@@ -1,6 +1,6 @@
 """Write the tab and home-screen icons: a page on book cloth, its fore-edge
 half revealed, one leaf caught mid-turn. Colours are the tokens in
-drawers/fore-edge/styles/tokens.css; change them there and here together.
+tokens.css; change them there and here together.
 
 Usage: python tools/make_icons.py   (writes icons/favicon.svg, favicon-32.png, touch-icon.png)
 """

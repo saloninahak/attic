@@ -1,111 +1,11 @@
-/* Attic: the cabinet's front page. A page of washi on the clay floor, in
-   the Quiet House's colours and type (THEME.md), and on it the cabinet
-   itself, lacquered black like drawer two's tray: a chest with a drawer
-   for each dead interface, each labelled. The contents are the cabinet.
-   A drawer with something in it stands a little open, and comes out
-   further under the pointer or the focus. */
+/* Attic: the contents. The same book as the drawers, in the same type,
+   colours and sizes (tokens.css), opened at its title page. On it stands
+   the cabinet: a chest of black lacquer with a drawer for each dead
+   interface, its name tooled in gold on the front. A drawer with something
+   in it stands a little open, and comes out further under the pointer or
+   the focus. */
 
-@font-face {
-  font-family: "Shippori Mincho";
-  src: url("fonts/shippori-mincho-regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-/* Drawer one's label is printed in drawer one's type. */
-@font-face {
-  font-family: "IM Fell English";
-  src: url("fonts/im-fell-english-roman.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-/* Local fallbacks scaled to the real faces, so nothing moves when they
-   arrive. Numbers from tools/fallback_metrics.py, as in the drawers. */
-@font-face {
-  font-family: "Shippori fallback";
-  src: local("Georgia");
-  size-adjust: 107.6%;
-  ascent-override: 107.8%;
-  descent-override: 26.8%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Shippori fallback times";
-  src: local("Times New Roman"), local("Liberation Serif");
-  size-adjust: 118.1%;
-  ascent-override: 98.2%;
-  descent-override: 24.4%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Fell fallback";
-  src: local("Georgia");
-  size-adjust: 92.7%;
-  ascent-override: 97.6%;
-  descent-override: 39.2%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Fell fallback times";
-  src: local("Times New Roman"), local("Liberation Serif");
-  size-adjust: 101.7%;
-  ascent-override: 89%;
-  descent-override: 35.7%;
-  line-gap-override: 0%;
-}
-
-:root {
-  color-scheme: light dark;
-
-  /* The Quiet House */
-  --clay: #B9A48C;
-  --washi: #E8E4DA;
-  --sumi: #262422;
-  --indigo: #2F4858;
-  --gold-seam: #B08D45;
-  --shadow: color-mix(in srgb, var(--clay) 22%, black);
-
-  /* Drawer one's materials, for its label and the book in its drawer */
-  --cloth: #1F4A45;
-  --rag: #E9EDEA;
-  --iron-gall: #1B2033;
-  --rubric: #B32A1B;
-  --orpiment: #E3B21C;
-
-  /* The cabinet: black lacquer, and the dark inside it */
-  --lacquer: var(--sumi);
-  --hollow: #0D0C0B;
-
-  /* Type */
-  --font: "Shippori Mincho", "Shippori fallback", "Shippori fallback times", serif;
-  --fell: "IM Fell English", "Fell fallback", "Fell fallback times", serif;
-  --text-size: clamp(1.25rem, 1.12rem + 0.42vw, 1.4rem); /* 20px to 22.4px */
-  --leading: 1.55;
-  --measure: 25em;
-
-  /* Space */
-  --square: clamp(0.5rem, 2.2vw, 1.75rem); /* floor showing round the page */
-
-  /* Motion: slow and settling, as in THEME.md */
-  --settle: 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-/* A room lit by one lamp. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --clay: #1C1917;
-    --washi: #CFC8BA;
-    --cloth: #0F2523;
-    --rag: #C9CEC9;
-    --rubric: #9E2214;
-  }
-}
+/* ---- The page, set as drawer one's is (drawers/fore-edge/styles/page.css) */
 
 *,
 *::before,
@@ -114,7 +14,7 @@
 }
 
 html {
-  background: var(--clay);
+  background: var(--cloth);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -124,7 +24,7 @@ body {
   font-family: var(--font);
   font-size: var(--text-size);
   line-height: var(--leading);
-  color: var(--sumi);
+  color: var(--iron-gall);
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
   font-synthesis: none;
@@ -132,31 +32,10 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--gold-seam) 55%, transparent);
-  color: var(--sumi);
+  background: color-mix(in srgb, var(--orpiment) 55%, transparent);
+  color: var(--iron-gall);
 }
 
-a {
-  color: var(--indigo);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
-}
-
-:focus-visible {
-  outline: 2px solid var(--indigo);
-  outline-offset: 3px;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* The page, lying flat on the floor: a hairline edge and a small shadow. */
 .book {
   display: grid;
   grid-template-columns: minmax(0, 76rem);
@@ -167,8 +46,8 @@ a {
 }
 
 .page {
-  background: var(--washi);
-  padding: clamp(2.5rem, 8vh, 5.5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(2rem, 6vh, 3.5rem);
+  background: var(--rag);
+  padding: clamp(3rem, 11vh, 7rem) clamp(1.25rem, 5vw, 4.5rem) clamp(4rem, 16vh, 10rem);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.25);
 }
 
@@ -179,44 +58,123 @@ h2 {
   text-wrap: balance;
 }
 
-p {
-  margin: 0;
-  text-wrap: pretty;
-}
-
-/* A title page: the name large and alone, with room round it. */
+/* The title page: the book's name a step larger than a drawer's title. */
 h1 {
   margin: 0;
-  font-size: clamp(3.6rem, 2.3rem + 5.5vw, 7rem);
+  font-size: clamp(3.2rem, 2.3rem + 4.2vw, 5.6rem);
   line-height: 1;
   letter-spacing: 0.005em;
 }
 
 .subtitle {
-  margin: 0.45em 0 0;
+  margin: 0.4em 0 0;
+  font-style: italic;
   font-size: 1.12em;
 }
 
-.lede {
-  max-width: 22em;
-  margin-top: clamp(1.75rem, 5vh, 3.5rem);
+h2 {
+  margin: 0 0 1.4em;
+  font-size: 0.82em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0;
+  hyphens: manual;
+  text-wrap: pretty;
+  hanging-punctuation: first last;
+}
+
+p + p {
+  text-indent: 1.4em;
+}
+
+em,
+cite {
+  font-style: italic;
+}
+
+a {
+  color: var(--rubric);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 3px;
+}
+
+/* Read by screen readers, not seen. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.title,
+.opening,
+.colophon,
+.turn-over {
+  max-width: var(--measure);
+}
+
+.opening {
+  margin-top: clamp(2.5rem, 8vh, 5rem);
+}
+
+/* Catchword: the next section's first word, at the foot of this one. */
+.catchword {
+  margin-top: 1.1em;
+  text-align: right;
+  text-indent: 0;
 }
 
 .colophon {
-  max-width: var(--measure);
-  margin-top: clamp(3.5rem, 10vh, 6rem);
-  font-size: 0.8em;
+  margin-top: clamp(4rem, 12vh, 7rem);
+  font-size: 0.86em;
   line-height: 1.5;
 }
 
-.colophon p + p {
-  margin-top: 0.7em;
+/* Who made it, first: the line a colophon has always opened with. */
+.colophon .made {
+  margin-bottom: 1.3em;
 }
 
-/* The last line leads into the first drawer, set like a catchword. */
+.colophon dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.55em 1.4em;
+}
+
+.colophon dt {
+  font-style: italic;
+}
+
+.colophon dd {
+  margin: 0;
+}
+
+/* The page's last line leads on to the first drawer, set like a catchword. */
 .turn-over {
-  margin-top: clamp(2rem, 6vh, 3.5rem);
+  margin-top: clamp(3rem, 10vh, 6rem);
   text-align: right;
+}
+
+@media (max-width: 44rem) {
+  .colophon dl {
+    grid-template-columns: 1fr;
+    gap: 0.1em;
+  }
+
+  .colophon dd + dt {
+    margin-top: 0.6em;
+  }
 }
 
 /* ---- The cabinet: a chest of black lacquer standing on the page, drawn
@@ -224,21 +182,23 @@ h1 {
    lies in it over the top of its front. */
 
 .plate {
-  width: min(100%, 30rem);
-  margin: clamp(2.25rem, 6vh, 3.5rem) auto 0;
+  width: min(100%, 31rem);
+  margin: clamp(2.5rem, 7vh, 4rem) auto 0;
   /* room for the top, which overhangs the case, and for the plinth */
   padding: 0.7rem 0.4rem 1.1rem;
 }
 
 .cabinet {
+  /* Gold leaf: drawer one's gilt, a little paler, as leaf is beside paint. */
+  --gilt: color-mix(in srgb, var(--orpiment) 72%, #CDBE98);
   container-type: inline-size;
   position: relative;
   padding: 0.7rem 0.7rem 0.75rem;
-  font-size: clamp(0.94rem, 0.86rem + 0.28vw, 1.15rem); /* 15px to 18.4px */
-  line-height: 1.35;
+  font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.15rem); /* 15.2px to 18.4px */
+  line-height: 1.3;
   background: var(--lacquer);
   box-shadow:
-    inset 1px 0 0 color-mix(in srgb, var(--washi) 7%, transparent),
+    inset 1px 0 0 color-mix(in srgb, var(--rag) 7%, transparent),
     inset -1px 0 0 rgb(0 0 0 / 0.4);
 }
 
@@ -252,7 +212,7 @@ h1 {
   background: var(--lacquer);
   border-radius: 0.18rem 0.18rem 0.05rem 0.05rem;
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--washi) 32%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--rag) 30%, transparent),
     inset 0 -1px 0 rgb(0 0 0 / 0.55),
     0 0.3rem 0.4rem -0.2rem rgb(0 0 0 / 0.65);
 }
@@ -267,13 +227,13 @@ h1 {
   background: color-mix(in srgb, var(--lacquer) 62%, black);
   box-shadow:
     inset 0 0.3rem 0.3rem -0.2rem rgb(0 0 0 / 0.6),
-    0 0.45rem 0.6rem -0.35rem color-mix(in srgb, var(--shadow) 95%, transparent);
+    0 0.45rem 0.6rem -0.35rem color-mix(in srgb, var(--hollow) 80%, transparent);
 }
 
 .drawers {
   display: grid;
   grid-auto-rows: 1fr;
-  gap: 0.55rem; /* the rails between the drawers */
+  gap: 0.5rem; /* the rails between the drawers */
   margin: 0;
   padding: 0;
   list-style: none;
@@ -298,7 +258,7 @@ h1 {
   display: block;
   height: 100%;
   padding: 0.14rem;
-  background: var(--hollow);
+  background: #0B0A09;
   color: inherit;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -336,12 +296,12 @@ h1 {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(0.55rem, 2.4vw, 1.1rem);
+  gap: clamp(0.6rem, 2.4vw, 1.15rem);
   height: 100%;
-  padding: 0.85rem clamp(0.55rem, 2.4vw, 1.1rem);
+  padding: 0.65rem clamp(0.6rem, 2.4vw, 1.15rem);
   background: var(--lacquer);
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--washi) 14%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--rag) 14%, transparent),
     inset 0 -1px 0 rgb(0 0 0 / 0.45),
     0 calc(var(--open) * 0.55) calc(var(--open) * 1.1) calc(var(--open) * -0.2) rgb(0 0 0 / 0.7);
   transform: translateY(var(--open));
@@ -355,7 +315,7 @@ h1 {
   right: 0;
   bottom: 100%;
   height: min(0.2rem, var(--open));
-  background: color-mix(in srgb, var(--lacquer) 80%, var(--washi));
+  background: color-mix(in srgb, var(--lacquer) 80%, var(--rag));
 }
 
 .front,
@@ -363,76 +323,85 @@ h1 {
   transition: transform var(--settle), box-shadow var(--settle);
 }
 
-/* The label: a slip of paper pasted on the front, never quite square,
-   with a rule printed just inside its edge. */
-.label {
-  --paper: var(--washi);
-  --ink: var(--sumi);
+/* The lettering, tooled in gold into the lacquer as a binder letters a
+   cover: inside a fine double fillet, each line pressed a little into the
+   surface, so its upper edge sits in shadow. The interface is the title;
+   the object made of it comes second, in italic. */
+.lettering {
   justify-self: center;
   display: grid;
   justify-items: center;
-  gap: 0.18em;
   width: min(100%, 22em);
-  padding: 0.7em 1.1em 0.8em;
-  background: var(--paper);
-  color: var(--ink);
+  padding: 0.7em 1.2em 0.8em;
+  color: var(--gilt);
   text-align: center;
-  rotate: var(--tilt, 0deg);
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.55);
+  border: 1px solid color-mix(in srgb, var(--gilt) 55%, var(--lacquer));
   box-shadow:
-    inset 0 0 0 0.28em var(--paper),
-    inset 0 0 0 calc(0.28em + 1px) color-mix(in srgb, var(--ink) 32%, var(--paper)),
-    0 0 0 1px rgb(0 0 0 / 0.3);
+    inset 0 0 0 3px var(--lacquer),
+    inset 0 0 0 4px color-mix(in srgb, var(--gilt) 28%, var(--lacquer));
+  transition: color var(--settle);
 }
 
 .number {
-  font-size: 0.66em;
-  letter-spacing: 0.16em;
+  font-size: 0.62em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  text-wrap: balance;
+  color: color-mix(in srgb, var(--gilt) 82%, var(--lacquer));
 }
 
 .name {
-  font-size: 1.5em;
-  line-height: 1.12;
+  margin-top: 0.1em;
+  font-size: 1.7em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
+.work {
+  margin-top: 0.12em;
+  font-style: italic;
+  font-size: 1.08em;
+  color: color-mix(in srgb, var(--gilt) 92%, var(--lacquer));
+}
+
+/* What it is, under a short fillet. */
 .what {
-  max-width: 24em;
-  margin-top: 0.2em;
-  font-size: 0.84em;
+  position: relative;
+  max-width: 21em;
+  margin-top: 0.55em;
+  padding-top: 0.55em;
+  font-size: 0.82em;
   line-height: 1.4;
+  color: color-mix(in srgb, var(--gilt) 76%, var(--lacquer));
   text-wrap: balance;
 }
 
-/* A pull either side: a turned knob of the same lacquer, lit from above. */
+.what::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1.2em);
+  width: 2.4em;
+  height: 1px;
+  background: color-mix(in srgb, var(--gilt) 45%, var(--lacquer));
+}
+
+/* A turned brass pull either side. */
 .pull {
   width: 0.95rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--lacquer) 86%, var(--washi));
+  background: color-mix(in srgb, var(--gilt) 52%, var(--lacquer));
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--washi) 34%, transparent),
-    inset 0 -0.2rem 0.25rem rgb(0 0 0 / 0.55),
+    inset 0 1px 0 color-mix(in srgb, var(--gilt) 75%, white),
+    inset 0 -0.2rem 0.3rem rgb(0 0 0 / 0.5),
     0 0.15rem 0.2rem rgb(0 0 0 / 0.65);
 }
 
 /* Drawer one: a book in green cloth with a gilt edge, lying with its
-   fore-edge to the front. Its label is drawer one's rag paper and type. */
+   fore-edge to the front. */
 .one {
   --open: 0.45rem;
-}
-
-.one .label {
-  --paper: var(--rag);
-  --ink: var(--iron-gall);
-  --tilt: -0.6deg;
-  --ring: var(--rubric);
-  font-family: var(--fell);
-}
-
-.one .name {
-  font-size: 1.65em;
 }
 
 .one .contents {
@@ -468,10 +437,6 @@ h1 {
   --open: 0.65rem;
 }
 
-.two .label {
-  --tilt: 0.4deg;
-}
-
 .two .contents {
   left: 10%;
   right: 10%;
@@ -481,18 +446,35 @@ h1 {
 .sheet {
   position: absolute;
   inset: 0;
-  background: url("drawers/marbling/specimen.webp") center bottom / 100% 100% no-repeat, var(--washi);
+  background: url("drawers/marbling/specimen.webp") center bottom / 100% 100% no-repeat, #E8E4DA;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
 }
 
-/* Drawer three: shut, and nothing in it yet. */
-.three .label {
-  --ink: color-mix(in srgb, var(--sumi) 72%, var(--washi));
-  --tilt: -0.25deg;
+/* Drawer three: shut, and nothing in it yet. Its lettering is blind:
+   pressed into the lacquer, and not yet gilded. */
+.three .lettering {
+  /* The same by day and by lamp, as the gold is: the chest is not paper. */
+  --gilt: color-mix(in srgb, #E9EDEA 60%, var(--lacquer));
 }
 
-/* A narrow chest, as on a phone: one pull under each label, so the label
-   has the width of the drawer and its words fewer lines. */
+.three .number {
+  color: var(--gilt);
+}
+
+.three .what {
+  margin-top: 0.4em;
+  padding-top: 0;
+  font-style: italic;
+  font-size: 0.92em;
+  color: var(--gilt);
+}
+
+.three .what::before {
+  content: none;
+}
+
+/* A narrow chest, as on a phone: one pull under each panel, so the
+   lettering has the width of the drawer. */
 @container (max-width: 24rem) {
   .drawers {
     gap: 0.45rem;
@@ -502,8 +484,8 @@ h1 {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     align-content: center;
-    gap: 0.6rem;
-    padding: 0.8rem 0.6rem 0.7rem;
+    gap: 0.65rem;
+    padding: 0.75rem 0.6rem 0.7rem;
   }
 
   .front > .pull:first-child {
@@ -514,24 +496,25 @@ h1 {
     width: 0.85rem;
   }
 
-  .label {
-    padding: 0.65em 0.9em 0.75em;
+  .lettering {
+    padding: 0.75em 0.9em 0.85em;
   }
 
   .name {
-    font-size: 1.35em;
-  }
-
-  .one .name {
-    font-size: 1.5em;
+    font-size: 1.6em;
   }
 }
 
 /* Opening a drawer: further out under the pointer or the focus, further
-   still while pressed, and it stays out while its page loads (attic.js). */
+   still while pressed, and it stays out while its page loads (attic.js).
+   Coming out into the light, the gold brightens a little. */
 @media (hover: hover) {
   .drawer > a:hover {
     --open: 1.6rem;
+  }
+
+  .drawer > a:hover .lettering {
+    color: color-mix(in srgb, var(--gilt) 86%, white);
   }
 }
 
@@ -550,15 +533,17 @@ h1 {
   transition-duration: 250ms;
 }
 
-/* The focus ring sits on the label's paper, in the label's own accent. */
-.drawer > a:focus-visible .label {
-  outline: 2px solid var(--ring, var(--indigo));
-  outline-offset: -0.5em;
+/* The focus ring sits round the lettering, in paper white, which shows on
+   the lacquer where drawer one's red would not. */
+.drawer > a:focus-visible .lettering {
+  outline: 2px solid var(--rag);
+  outline-offset: 5px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .front,
-  .contents {
+  .contents,
+  .lettering {
     transition: none;
   }
 }
@@ -568,9 +553,10 @@ h1 {
 @media (min-width: 60rem) {
   .page {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) min(33rem, 46%);
+    grid-template-columns: minmax(0, var(--measure)) min(31rem, 46%);
     grid-template-rows: auto auto 1fr auto;
-    column-gap: clamp(3rem, 6vw, 6rem);
+    justify-content: space-between;
+    column-gap: clamp(2.5rem, 5vw, 5rem);
   }
 
   .title {
@@ -578,7 +564,7 @@ h1 {
     grid-row: 1;
   }
 
-  .lede {
+  .opening {
     grid-column: 1;
     grid-row: 2;
   }
@@ -586,25 +572,43 @@ h1 {
   .colophon {
     grid-column: 1;
     grid-row: 3;
-    align-self: end;
   }
 
   .plate {
     grid-column: 2;
     grid-row: 1 / span 3;
+    align-self: start;
     width: 100%;
     margin: 0;
   }
 
   .turn-over {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 4;
   }
 }
 
 /* Windows high-contrast mode: the lacquer goes, the words stay. */
 @media (forced-colors: active) {
-  .label {
-    border: 1px solid CanvasText;
+  .lettering {
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  html {
+    background: none;
+  }
+
+  .book {
+    padding: 0;
+  }
+
+  .page {
+    box-shadow: none;
+  }
+
+  .catchword {
+    display: none;
   }
 }

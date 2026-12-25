@@ -1,67 +1,22 @@
-/* The Marbling Tray: a page of washi lying on a clay floor, with a shallow
-   tray of water, lacquered black, set into it like a plate in a book.
-   Colours and type are the Quiet House's (THEME.md); the page's parts are
-   drawer one's (the Bindery's). Tokens are set once, here. */
-
-@font-face {
-  font-family: "Shippori Mincho";
-  src: url("../../fonts/shippori-mincho-regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-/* Local fallbacks scaled to Shippori Mincho's Latin, so lines wrap in the
-   same places before and after it arrives, and nothing jumps.
-   Numbers from tools/fallback_metrics.py. */
-@font-face {
-  font-family: "Shippori fallback";
-  src: local("Georgia");
-  size-adjust: 107.6%;
-  ascent-override: 107.8%;
-  descent-override: 26.8%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Shippori fallback times";
-  src: local("Times New Roman"), local("Liberation Serif");
-  size-adjust: 118.1%;
-  ascent-override: 98.2%;
-  descent-override: 24.4%;
-  line-gap-override: 0%;
-}
+/* The Marbling Tray: drawer two, set in the house style of all of Attic
+   (tokens.css, drawer one's Bindery): a page of rag paper on the cloth,
+   with a shallow tray of water, lacquered black, set into it like a plate
+   in a book. The tray's own materials, the paper laid on the water and the
+   two inks, are set here; everything else comes from tokens.css. */
 
 :root {
-  color-scheme: light dark;
+  --washi-day: #E8E4DA;      /* the paper in daylight: a kept sheet is always this */
+  --washi: var(--washi-day); /* the paper laid on the water */
+  --sumi: #262422;           /* black ink */
+  --indigo: #2F4858;         /* the second ink, and the stamp */
 
-  /* Colour */
-  --clay: #B9A48C;          /* the floor round the page */
-  --washi-day: #E8E4DA;     /* paper in daylight: a kept sheet is always this */
-  --washi: var(--washi-day); /* the page, and the paper laid on the water */
-  --sumi: #262422;          /* ink, text and the lacquer */
-  --indigo: #2F4858;        /* links and focus, the second ink and the stamp */
-  --moss: #4F5A41;          /* quiet notes */
-  --gold-seam: #B08D45;     /* mends and leaf edges only, never small text */
-
-  /* Shadows lean towards the floor's colour. */
-  --shadow: color-mix(in srgb, var(--clay) 22%, black);
-
-  /* Type */
-  --font: "Shippori Mincho", "Shippori fallback", "Shippori fallback times", serif;
-  --text-size: clamp(1.25rem, 1.12rem + 0.42vw, 1.4rem); /* 20px to 22.4px */
-  --leading: 1.55;
-  --measure: 25em; /* at most 65 characters of Shippori Mincho's Latin */
-
-  /* Space */
-  --square: clamp(0.5rem, 2.2vw, 1.75rem); /* floor showing round the page */
+  /* Shadows lean towards the cloth, as drawer one's do. */
+  --shadow: var(--hollow);
 }
 
-/* A room lit by one lamp: the floor goes dark, the paper and the water dim,
-   the ink stays. */
+/* By lamp, the paper on the water dims with the page. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --clay: #1C1917;
     --washi: #CFC8BA;
   }
 }
@@ -73,7 +28,7 @@
 }
 
 html {
-  background: var(--clay);
+  background: var(--cloth);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -83,7 +38,7 @@ body {
   font-family: var(--font);
   font-size: var(--text-size);
   line-height: var(--leading);
-  color: var(--sumi);
+  color: var(--iron-gall);
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
   font-synthesis: none;
@@ -91,18 +46,18 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--gold-seam) 55%, transparent);
-  color: var(--sumi);
+  background: color-mix(in srgb, var(--orpiment) 55%, transparent);
+  color: var(--iron-gall);
 }
 
 a {
-  color: var(--indigo);
+  color: var(--rubric);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
 }
 
 :focus-visible {
-  outline: 2px solid var(--indigo);
+  outline: 2px solid var(--rubric);
   outline-offset: 3px;
 }
 
@@ -116,7 +71,8 @@ a {
   white-space: nowrap;
 }
 
-/* The page, lying flat on the floor: a hairline edge and a small shadow. */
+/* The page, lying flat on the cloth: a hairline edge and a small shadow,
+   with drawer one's margins. */
 .book {
   display: grid;
   grid-template-columns: minmax(0, 76rem);
@@ -125,14 +81,16 @@ a {
 }
 
 .page {
-  --tray-w: min(100%, 34rem, calc((100vh - 9rem) * 0.75));
-  --tray-w: min(100%, 34rem, calc((100svh - 9rem) * 0.75));
-  background: var(--washi);
-  padding: clamp(1.25rem, 4vh, 2.5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(4rem, 14vh, 9rem);
+  /* The tray as wide as the screen allows, and short enough that the
+     tray and the line under it fit on the first screen. */
+  --tray-w: min(100%, 34rem, calc((100vh - 16rem) * 0.75));
+  --tray-w: min(100%, 34rem, calc((100svh - 16rem) * 0.75));
+  background: var(--rag);
+  padding: clamp(3rem, 11vh, 7rem) clamp(1.25rem, 5vw, 4.5rem) clamp(4rem, 16vh, 10rem);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.25);
 }
 
-/* Type */
+/* Type, as drawer one's */
 h1,
 h2 {
   font-weight: 400;
@@ -142,15 +100,25 @@ h2 {
 
 h1 {
   margin: 0;
-  font-size: clamp(2.4rem, 1.6rem + 2vw, 3.3rem);
+  font-size: clamp(2.6rem, 2rem + 3vw, 4.2rem);
   letter-spacing: 0.005em;
 }
 
-/* Shippori Mincho has no italic, so the subtitle is set a little larger
-   instead, as drawer one's is. */
+/* The drawer's number over its title, set like a section head: the
+   chapter is the interface, the subtitle names the object made of it. */
+.chapter {
+  display: block;
+  margin-bottom: 0.55em;
+  font-size: calc(0.82 * var(--text-size));
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .subtitle {
   margin: 0.4em 0 0;
-  font-size: 1.05em;
+  font-style: italic;
+  font-size: 1.12em;
 }
 
 h2 {
@@ -172,25 +140,22 @@ p + p {
   text-indent: 1.4em;
 }
 
+em,
 cite {
-  font-style: normal;
+  font-style: italic;
 }
 
 /* The running head: where in the book this page is. "Attic" goes back to
    the contents. */
-.running-head {
+.page > .running-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.25em 1.5em;
-  margin: 0 0 clamp(2.5rem, 9vh, 5rem);
+  margin: calc(-1 * clamp(1rem, 6vh, 4rem)) 0 clamp(2.5rem, 8vh, 4.5rem);
   font-size: 0.72em;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.running-head a {
-  color: inherit;
 }
 
 /* Catchword: the next section's first word, at the foot of this one, the
@@ -219,13 +184,17 @@ p + .catchword {
 
 .opening {
   max-width: var(--measure);
-  margin-top: clamp(2.5rem, 8vh, 4.5rem);
+  margin-top: clamp(2.5rem, 8vh, 5rem);
 }
 
-section,
-.colophon {
+section {
   max-width: var(--measure);
   margin-top: clamp(4.5rem, 14vh, 8rem);
+}
+
+.colophon {
+  max-width: var(--measure);
+  margin-top: clamp(5rem, 16vh, 9rem);
 }
 
 @media (min-width: 64rem) {
@@ -237,7 +206,7 @@ section,
     column-gap: clamp(2.5rem, 5vw, 5rem);
   }
 
-  .running-head {
+  .page > .running-head {
     grid-column: 1 / -1;
   }
 
@@ -264,16 +233,17 @@ section,
   }
 }
 
-/* The tray: black lacquer. Its rim catches the light from above; inside
-   the rim a narrow wall, in shadow, drops to the water. */
+/* The tray: black lacquer, the cabinet's on the contents page. Its rim
+   catches the light from above; inside the rim a narrow wall, in shadow,
+   drops to the water. */
 .tray {
   --rim: clamp(0.3rem, 1.1vmin, 0.5rem);
   --wall: clamp(0.15rem, 0.5vmin, 0.25rem);
   padding: calc(var(--rim) + var(--wall));
   border-radius: 0.3rem;
-  background: var(--sumi);
+  background: var(--lacquer);
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--washi) 24%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--rag) 24%, transparent),
     inset 0 -1px 0 color-mix(in srgb, var(--shadow) 70%, transparent),
     0 1px 2px color-mix(in srgb, var(--shadow) 45%, transparent),
     0 1.1rem 2rem -1.1rem color-mix(in srgb, var(--shadow) 80%, transparent);
@@ -288,8 +258,8 @@ section,
   border-radius: 0.1rem;
   background: color-mix(in srgb, var(--washi) 91%, var(--indigo));
   box-shadow:
-    0 0 0 var(--wall) color-mix(in srgb, var(--shadow) 70%, var(--sumi)),
-    0 0 0 calc(var(--wall) + 1px) color-mix(in srgb, var(--washi) 16%, var(--sumi));
+    0 0 0 var(--wall) color-mix(in srgb, var(--shadow) 70%, var(--lacquer)),
+    0 0 0 calc(var(--wall) + 1px) color-mix(in srgb, var(--rag) 16%, var(--lacquer));
 }
 
 .bath > canvas {
@@ -390,25 +360,28 @@ section,
 
 .reading {
   font-size: 0.86em;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
+/* The number keeps a slot the width of its widest two digits, so the line
+   holds still as they change and stays centred under the tray. */
 .figure {
   display: inline-block;
-  min-width: 2.6em;
+  min-width: 1.85em;
   text-align: left;
 }
 
 /* The progress takes the focus when a new sheet starts; its ring shows on
    the reading people can see. */
 .under:has(progress:focus-visible) .reading {
-  outline: 2px solid var(--indigo);
+  outline: 2px solid var(--rubric);
   outline-offset: 4px;
 }
 
+/* Said plainly, like a printed direction: drawer one's hint. */
 .staged {
-  font-size: 0.72em;
-  letter-spacing: 0.03em;
+  font-size: 0.8em;
+  font-style: italic;
 }
 
 .actions {
@@ -419,21 +392,22 @@ section,
   gap: 0.75rem;
 }
 
-/* Square corners, a fine border and no fill; filled under the pointer. */
+/* Square corners, a fine border and no fill; filled under the pointer, as
+   drawer one's button is. */
 button {
   font: inherit;
   font-size: 0.86em;
   padding: 0.3em 0.9em 0.35em;
-  border: 1px solid var(--indigo);
+  border: 1px solid var(--rubric);
   border-radius: 0;
   background: transparent;
-  color: var(--indigo);
+  color: var(--rubric);
   cursor: pointer;
 }
 
 button:hover {
-  background: var(--indigo);
-  color: var(--washi);
+  background: var(--rubric);
+  color: var(--rag);
 }
 
 /* Busy making the file to keep. */
@@ -443,6 +417,8 @@ button[aria-disabled="true"] {
 
 /* Placard: the exhibit's label, set off like one on a museum wall. */
 .placard {
+  margin-left: auto;
+  width: min(100%, 21em);
   font-size: 0.9em;
 }
 
@@ -450,6 +426,7 @@ button[aria-disabled="true"] {
   margin-bottom: 0.8em;
 }
 
+/* Maker, title and date, medium: the order of a gallery label. */
 .placard .label {
   line-height: 1.45;
 }
@@ -460,6 +437,7 @@ button[aria-disabled="true"] {
   line-height: 1.5;
 }
 
+/* Who made it, first: the line a colophon has always opened with. */
 .colophon .made {
   margin: 0 0 1.3em;
 }
@@ -469,6 +447,10 @@ button[aria-disabled="true"] {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 0.55em 1.4em;
+}
+
+.colophon dt {
+  font-style: italic;
 }
 
 .colophon dd {
@@ -483,7 +465,7 @@ button[aria-disabled="true"] {
   text-align: right;
 }
 
-@media (max-width: 30rem) {
+@media (max-width: 44rem) {
   .colophon dl {
     grid-template-columns: 1fr;
     gap: 0.1em;
@@ -491,6 +473,14 @@ button[aria-disabled="true"] {
 
   .colophon dd + dt {
     margin-top: 0.6em;
+  }
+}
+
+/* A phone has room for one line of running head: the way home. The drawer's
+   number is under it, over the title. */
+@media (max-width: 30rem) {
+  .page > .running-head > span {
+    display: none;
   }
 }
 
