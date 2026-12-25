@@ -5,13 +5,13 @@
 Each drawer holds one dead interface, made into one real object that does its whole job.
 
 - **Drawer one: the scrollbar.** *Fore-edge*: a stack of paper leaves down the side of a book page, which uncovers a hidden painting as you read.
-- **Drawer two: the progress bar.** *The Marbling Tray*: ink floated on water while the page loads, and at the end a sheet of marbled paper to keep.
+- **Drawer two: the progress bar.** *Marbling Tray*: ink floated on water while the page loads, and at the end a sheet of marbled paper to keep.
 
 Made with lots of urge to create by [@saloninahak](https://saloninahak.framer.website), designer and developer.
 
 ## See it
 
-Live at [atticc.vercel.app](https://atticc.vercel.app). The front page is the contents; each drawer's running head leads back to it, and the last line of each drawer leads on to the next.
+Live at [atticc.vercel.app](https://atticc.vercel.app). The front page tells why Attic is here, and its contents are a cabinet: choose a drawer and it comes out, and its page opens. Each drawer's running head leads back, and every page ends with a running foot: the way back on the left, the next drawer on the right.
 
 To run it yourself, serve the folder and open it in a current browser, for example with `python -m http.server` and http://localhost:8000. There is no build step. Opening `index.html` straight from disk works too, but Chromium-based browsers then refuse the fonts, so the type falls back to Georgia.
 

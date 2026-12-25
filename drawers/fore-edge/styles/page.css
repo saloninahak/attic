@@ -214,11 +214,43 @@ section {
   text-transform: uppercase;
 }
 
-/* The page's last line leads on to the next drawer, set like a catchword:
-   the first words of the page after. */
-.turn-over {
-  margin-top: clamp(3rem, 10vh, 6rem);
-  text-align: right;
+/* The running foot closes the page as the running head opens it: the way
+   back on the left, the next drawer at the right, where a catchword would
+   stand, each with a pointing hand like the margin notes'. It spans the
+   reading column, measured in its own smaller type. */
+.page > .running-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6em 1.5em;
+  max-width: calc(var(--measure) / 0.72);
+  margin-top: clamp(3.5rem, 11vh, 6.5rem);
+  font-size: 0.72em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.running-foot .next {
+  margin-left: auto;
+}
+
+.hand::before {
+  display: inline-block;
+  font-size: 1.9em;
+  line-height: 0;
+  letter-spacing: 0;
+  vertical-align: -0.1em;
+}
+
+.prev .hand::before {
+  content: "\261C"; /* ☜ */
+  margin-right: 0.4em;
+}
+
+.next .hand::before {
+  content: "\261E"; /* ☞ */
+  margin-left: 0.4em;
 }
 
 /* Margin notes. The manicule points back at the passage it belongs to. */
@@ -318,23 +350,27 @@ button {
   color: var(--rag);
 }
 
-/* Colophon */
-.colophon {
+/* Colophon: centred under the reading, as at the end of a book. Who made
+   it first, then what it is made of, each credit under its italic label. */
+.page > .colophon {
+  max-width: min(30em, var(--measure) / 0.86);
   margin-top: clamp(5rem, 16vh, 9rem);
   font-size: 0.86em;
   line-height: 1.5;
+  text-align: center;
+}
+
+.colophon h2 {
+  margin-bottom: 1.1em;
 }
 
 /* Who made it, first: the line a colophon has always opened with. */
 .colophon .made {
-  margin-bottom: 1.3em;
+  margin-bottom: 1.4em;
 }
 
 .colophon dl {
   margin: 0;
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.55em 1.4em;
 }
 
 .colophon dt {
@@ -342,7 +378,17 @@ button {
 }
 
 .colophon dd {
-  margin: 0;
+  margin: 0.1em 0 0;
+  text-wrap: balance;
+}
+
+.colophon dd + dt {
+  margin-top: 0.95em;
+}
+
+/* A date that must not break at its hyphen: "mid-" alone at a line's end. */
+.nobreak {
+  white-space: nowrap;
 }
 
 /* "See the whole painting" */
@@ -434,18 +480,6 @@ button {
   }
 }
 
-/* Phones: the edge narrows to 14px (tokens.css). */
-@media (max-width: 44rem) {
-  .colophon dl {
-    grid-template-columns: 1fr;
-    gap: 0.1em;
-  }
-
-  .colophon dd + dt {
-    margin-top: 0.6em;
-  }
-}
-
 @media print {
   html {
     background: none;
@@ -463,7 +497,8 @@ button {
 
   .edge,
   .catchword,
-  .placard .actions {
+  .placard .actions,
+  .running-foot {
     display: none;
   }
 }

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Attic · A cabinet of dead interfaces</title>
-  <meta name="description" content="A cabinet of dead interfaces. Each drawer holds one, made into one real object that does its whole job: the scrollbar, the progress bar.">
+  <meta name="description" content="A cabinet of dead interfaces: a small corner of the internet where the scrollbar and the progress bar are kept, each made into one real object that does its whole job.">
   <meta name="author" content="@saloninahak">
   <link rel="author" href="https://saloninahak.framer.website">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Attic · A cabinet of dead interfaces">
-  <meta property="og:description" content="Each drawer holds one dead interface, made into one real object that does its whole job.">
+  <meta property="og:description" content="Every house has an attic: the room under the roof where things go when we stop using them but cannot bear to throw them away.">
   <meta name="theme-color" content="#1F4A45" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F2523" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
@@ -29,6 +29,13 @@
       <p class="subtitle">A cabinet of dead interfaces.</p>
     </header>
 
+    <!-- Why it is here, told as a story first; then the cabinet. -->
+    <div class="opening">
+      <p>Every house has an attic: the room under the roof where things go when we stop using them but cannot bear to throw them away.</p>
+      <p>The screen has things like that. The scrollbar and the progress bar still do their work every day, and hardly anyone looks at them any more. Year by year they grow thinner, or hide, or turn into a spinning wheel. Before them, the edge of a book told you how far you had read.</p>
+      <p>Attic is a small corner of the internet where I keep them. Each drawer holds one dead interface, made into one real object that does its whole job. Come in. Take your time.</p>
+    </div>
+
     <!-- The contents are the cabinet itself: a lacquered chest with a
          drawer for each dead interface, its name tooled in gold on the
          front. A drawer with something in it stands a little open. -->
@@ -42,10 +49,9 @@
               <span class="front">
                 <span class="pull" aria-hidden="true"></span>
                 <span class="lettering">
-                  <span class="number">Drawer one<span class="visually-hidden">:</span></span>
                   <span class="name">The scrollbar<span class="visually-hidden">.</span></span>
                   <span class="work">Fore-edge<span class="visually-hidden">.</span></span>
-                  <span class="what">A scrollbar made of paper leaves that uncovers a hidden painting as you read.</span>
+                  <span class="what">Read, and a hidden painting appears.</span>
                 </span>
                 <span class="pull" aria-hidden="true"></span>
               </span>
@@ -57,10 +63,9 @@
               <span class="front">
                 <span class="pull" aria-hidden="true"></span>
                 <span class="lettering">
-                  <span class="number">Drawer two<span class="visually-hidden">:</span></span>
                   <span class="name">The progress bar<span class="visually-hidden">.</span></span>
-                  <span class="work">The Marbling Tray<span class="visually-hidden">.</span></span>
-                  <span class="what">Ink floated on water while you wait, and at the end a sheet of marbled paper to keep.</span>
+                  <span class="work">Marbling Tray<span class="visually-hidden">.</span></span>
+                  <span class="what">Wait, and a marbled sheet appears.</span>
                 </span>
                 <span class="pull" aria-hidden="true"></span>
               </span>
@@ -71,7 +76,6 @@
               <span class="front">
                 <span class="pull" aria-hidden="true"></span>
                 <span class="lettering">
-                  <span class="number">Drawer three<span class="visually-hidden">:</span></span>
                   <span class="what">Nothing here yet. I’m still making it.</span>
                 </span>
                 <span class="pull" aria-hidden="true"></span>
@@ -81,11 +85,6 @@
         </ol>
       </div>
     </section>
-
-    <div class="opening">
-      <p>Each drawer holds one dead interface, made into one real object that does its whole job.</p>
-      <p class="catchword" aria-hidden="true">Colophon</p>
-    </div>
 
     <footer class="colophon">
       <h2>Colophon</h2>
@@ -100,8 +99,10 @@
       </dl>
     </footer>
 
-    <nav class="turn-over" aria-label="First drawer">
-      <a href="drawers/fore-edge/" aria-label="Open drawer one, the scrollbar">The scrollbar</a>
+    <!-- The running foot: where to go from here, as the running head is on
+         the drawers' pages. -->
+    <nav class="running-foot" aria-label="Drawers">
+      <a class="next" href="drawers/fore-edge/" aria-label="Open drawer one, the scrollbar">The scrollbar<span class="hand" aria-hidden="true"></span></a>
     </nav>
   </main>
 </div>

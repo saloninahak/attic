@@ -11,7 +11,7 @@ Every page in Attic, the contents and each drawer, is set in drawer one's look: 
 | **Ma** | Meaningful empty space | One thing per screen |
 | **Wabi-sabi** | Beauty in the imperfect and worn | Uneven edges from real scans; the Fell Types' worn letters |
 | **Kintsugi** | Mending with visible gold | Fixed mistakes get one gold seam and a note |
-| **Suminagashi** | Ink floated on water | The Marbling Tray |
+| **Suminagashi** | Ink floated on water | Marbling Tray |
 | **Watoji** | Japanese stitched binding | A stitched spine holds the page |
 
 ## Hierarchy
@@ -19,9 +19,9 @@ Every page in Attic, the contents and each drawer, is set in drawer one's look: 
 Attic is a cabinet of dead interfaces, so the interfaces lead:
 
 1. **The cabinet:** Attic, the title page's title, largest of all.
-2. **A drawer:** a chapter, titled by its dead interface. "Drawer one" sits over the title in small capitals; the title is the interface, in sentence case: *The scrollbar*, *The progress bar*.
-3. **The object made of it:** its own name, second and in italic, under the title: *Fore-edge*, *The Marbling Tray*.
-4. **What it is:** one plain sentence, where there is room for it, as on the cabinet's drawer fronts.
+2. **A drawer:** a chapter, titled by its dead interface. On its page, "Drawer one" sits over the title in small capitals; the title is the interface, in sentence case: *The scrollbar*, *The progress bar*.
+3. **The object made of it:** its own name, two words at most, second and in italic, under the title: *Fore-edge*, *Marbling Tray*.
+4. **What it is:** one short line, on the cabinet's drawer fronts. The fronts carry no number: the name, the object and that line, nothing more, so the lettering has room.
 
 ## Colour
 
@@ -67,7 +67,8 @@ Contrast, measured with the WCAG 2 formula by `tools/contrast.py`:
 ## Layout
 
 - One object on its surround, with room round it. 8 to 28px of cloth shows round the page (`--square`).
-- Every page opens the same way: the running head ("Attic", which leads home, and "A cabinet of dead interfaces"), then the drawer's number, its title and the object's name. The contents page is the title page: no running head, the cabinet's name a step larger.
+- Every page opens the same way: the running head ("Attic", which leads home, and "A cabinet of dead interfaces"), then the drawer's number, its title and the object's name. The contents page is the title page: no running head, the cabinet's name a step larger, and a short story of why Attic is here before the cabinet.
+- Every page ends the same way: the colophon, centred as at the end of a book, then the running foot, with the way back on the left and the next drawer on the right. On a wide screen a placard hangs by its object, as drawer two's does under the tray.
 - Drawer one's page sits off-centre with a wide outer margin (13rem) for notes, and the fore-edge against it. Below 56rem the notes come inline.
 - Where the object is a picture to look at, the cabinet or the tray, it stands to the right of the text on a wide screen, like a plate facing its page, and straight after the title on a phone.
 - One reading column, left aligned. Paragraphs are indented with no gap between them, as in a book. Sections sit 72 to 128px apart.
@@ -81,7 +82,8 @@ Every element comes from printing or binding and does a real job:
 | Part | Job | How it looks |
 |---|---|---|
 | The object | Does the old interface's whole job | Drawer one: 80 leaves against the page, which are its scrollbar. Drawer two: a tray of water, which is its progress bar |
-| The cabinet | The contents | A chest of black lacquer, a drawer for each interface, lettered in gold inside a double fillet. A drawer with something in it stands a little open; the empty one is lettered blind |
+| The cabinet | The contents | A chest of black lacquer, a drawer for each interface, lettered in gold inside a double fillet: the interface, the object's name in italic, one line. A drawer with something in it stands a little open; the empty one is lettered blind |
+| Running foot | Where to go next | ☜ the way back on the left, the next drawer ☞ on the right, in small capitals like the running head |
 | Running head | Where in the book this page is | Small capitals across the top; "Attic" goes home |
 | Chapter head | Which drawer this is | "Drawer one" in small capitals, over the title |
 | Hint | Says how to use the object | One italic line, like a printed direction |
@@ -89,7 +91,7 @@ Every element comes from printing or binding and does a real job:
 | Manicule note | A note worth opening | ☜ in the margin pointing back at its passage, ☞ when the note is inline |
 | Placard | The exhibit's label | Section head; maker, linked; title in italics and year; medium; the one action button |
 | Maker's note | Why it exists | First person, signed with the linked handle |
-| Colophon | Credits | Opens with who made it, then Type, the art, Text and Code, each with its source and licence |
+| Colophon | Credits | Centred at the end. Opens with who made it, then Type, the art, Text and Code, each under its italic label, with its source and licence |
 
 Small things:
 
@@ -104,6 +106,7 @@ Small things:
 Slow and settling, like ink or steam: 600 to 1200ms, easing out (`--settle`). Controls still respond at once. Nothing loops to get attention. Reduced motion stays still.
 
 - When the object answers something the reader does, it moves with that, not with a clock. The leaves turn with the scroll position itself; a drawer comes out under the pointer.
+- Choosing a drawer pulls it all the way out in one easy pull (420ms), and only then does its page open. Pages change by a slow cross-fade (600ms, a view transition, `tokens.css`), and the chosen drawer carries on towards you as the next page comes up. Where the browser can't, the page simply changes. With reduced motion, pages change at once.
 - Only `transform` and `opacity` animate.
 - Nothing is drawn while nothing changes, or while the tab is hidden.
 - Reduced motion shows the end state at once.
@@ -143,7 +146,7 @@ And the Bindery's: does it belong to this book? Would it be missed? Could anothe
 ## A new drawer
 
 1. One dead interface, made into one real object that does its whole job.
-2. The page: the tab title "The progress bar · The Marbling Tray · Attic"; the running head; "Drawer two" over the title; the interface as the title and the object's name in italic under it; one hint, the object, a placard and a colophon.
-3. A drawer in the cabinet on the contents page, lettered the same way, with a glimpse of what it holds.
+2. The page: the tab title "The progress bar · Marbling Tray · Attic"; the running head; "Drawer two" over the title; the interface as the title and the object's name in italic under it; one hint, the object, a placard, the colophon and the running foot.
+3. A drawer in the cabinet on the contents page, lettered the same way, one line about it, and a glimpse of what it holds. The running feet of the drawers either side lead to it.
 4. Colours and type from `tokens.css`. Words from `VOICE.md`, asked of the maker, never invented.
 5. Measure the budgets and run the access checks above before calling it done.

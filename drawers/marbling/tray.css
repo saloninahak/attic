@@ -1,4 +1,4 @@
-/* The Marbling Tray: drawer two, set in the house style of all of Attic
+/* Marbling Tray: drawer two, set in the house style of all of Attic
    (tokens.css, drawer one's Bindery): a page of rag paper on the cloth,
    with a shallow tray of water, lacquered black, set into it like a plate
    in a book. The tray's own materials, the paper laid on the water and the
@@ -192,22 +192,21 @@ section {
   margin-top: clamp(4.5rem, 14vh, 8rem);
 }
 
-.colophon {
-  max-width: var(--measure);
-  margin-top: clamp(5rem, 16vh, 9rem);
-}
-
+/* Wide screens: the words on the left, the tray to the right like a plate
+   facing its page, and under the tray its placard, as a label hangs by the
+   thing it names. Then the colophon and the running foot across the page. */
 @media (min-width: 64rem) {
   .page {
     display: grid;
     grid-template-columns: minmax(0, var(--measure)) var(--tray-w);
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto auto 1fr auto auto auto;
     justify-content: space-between;
     column-gap: clamp(2.5rem, 5vw, 5rem);
   }
 
   .page > .running-head {
     grid-column: 1 / -1;
+    grid-row: 1;
   }
 
   .title {
@@ -226,10 +225,20 @@ section {
     margin-top: 0;
   }
 
-  section,
-  .colophon,
-  .turn-over {
-    grid-column: 1;
+  .placard {
+    grid-column: 2;
+    grid-row: 4;
+    margin-top: clamp(3rem, 9vh, 5rem);
+  }
+
+  .colophon {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  .running-foot {
+    grid-column: 1 / -1;
+    grid-row: 6;
   }
 }
 
@@ -431,22 +440,27 @@ button[aria-disabled="true"] {
   line-height: 1.45;
 }
 
-/* The colophon: who made it and what it is made of. */
+/* How the page ends, as every page in Attic does: the colophon, centred as
+   at the end of a book, who made it first and then what it is made of,
+   each credit under its italic label; then the running foot. */
 .colophon {
+  max-width: min(30em, 100%);
+  margin: clamp(5rem, 16vh, 9rem) auto 0;
   font-size: 0.86em;
   line-height: 1.5;
+  text-align: center;
 }
 
-/* Who made it, first: the line a colophon has always opened with. */
+.colophon h2 {
+  margin-bottom: 1.1em;
+}
+
 .colophon .made {
-  margin: 0 0 1.3em;
+  margin: 0 0 1.4em;
 }
 
 .colophon dl {
   margin: 0;
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.55em 1.4em;
 }
 
 .colophon dt {
@@ -454,26 +468,49 @@ button[aria-disabled="true"] {
 }
 
 .colophon dd {
-  margin: 0;
+  margin: 0.1em 0 0;
+  text-wrap: balance;
 }
 
-/* The last line of the page leads back to the contents, set like a
-   catchword. */
-.turn-over {
-  max-width: var(--measure);
-  margin-top: clamp(3rem, 10vh, 6rem);
-  text-align: right;
+.colophon dd + dt {
+  margin-top: 0.95em;
 }
 
-@media (max-width: 44rem) {
-  .colophon dl {
-    grid-template-columns: 1fr;
-    gap: 0.1em;
-  }
+/* The running foot closes the page as the running head opens it: the way
+   back on the left, the way on at the right, each with a hand from the
+   Fell Types pointing the way, as drawer one's notes do. */
+.running-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6em 1.5em;
+  margin-top: clamp(3.5rem, 11vh, 6.5rem);
+  font-size: 0.72em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 
-  .colophon dd + dt {
-    margin-top: 0.6em;
-  }
+.running-foot .next {
+  margin-left: auto;
+}
+
+.hand::before {
+  display: inline-block;
+  font-size: 1.9em;
+  line-height: 0;
+  letter-spacing: 0;
+  vertical-align: -0.1em;
+}
+
+.prev .hand::before {
+  content: "\261C"; /* ☜ */
+  margin-right: 0.4em;
+}
+
+.next .hand::before {
+  content: "\261E"; /* ☞ */
+  margin-left: 0.4em;
 }
 
 /* A phone has room for one line of running head: the way home. The drawer's
@@ -499,7 +536,7 @@ button[aria-disabled="true"] {
 
   .catchword,
   .actions,
-  .turn-over {
+  .running-foot {
     display: none;
   }
 }

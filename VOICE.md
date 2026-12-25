@@ -70,16 +70,20 @@ Drawer one's lines, so the drawers sound alike:
 | Drawer two, for screen readers | Pouring the sheet (the progress bar) · Sheet No. 48213 is ready. |
 | Drawer two, the lifted sheet's description | Marbled sheet No. 48213, stamped 24 December 2026: rings of black, grey and indigo ink on pale paper, opening from two spots, bent by two breaths across the water and wound round as the water turned. |
 | Every drawer, the running head | Attic · A cabinet of dead interfaces |
-| Every drawer, the last line | the next drawer's interface, or Attic, set like a catchword |
-| Contents page, each drawer's front | Drawer one · The scrollbar · Fore-edge · A scrollbar made of paper leaves that uncovers a hidden painting as you read. |
+| Every page, the running foot | ☜ the way back · the next drawer ☞ (Attic, The scrollbar, The progress bar) |
+| Contents page, each drawer's front | The scrollbar · Fore-edge · one line, below |
 
 Drafts, written during the build and waiting for @saloninahak to keep or replace (rule 6):
 
 | Where | Line |
 |---|---|
-| Contents page, under the title | Each drawer holds one dead interface, made into one real object that does its whole job. (From THEME.md.) |
-| Contents page, drawer two | Ink floated on water while you wait, and at the end a sheet of marbled paper to keep. |
+| Contents page, the story, written at your request | Every house has an attic: the room under the roof where things go when we stop using them but cannot bear to throw them away. |
+| | The screen has things like that. The scrollbar and the progress bar still do their work every day, and hardly anyone looks at them any more. Year by year they grow thinner, or hide, or turn into a spinning wheel. Before them, the edge of a book told you how far you had read. |
+| | Attic is a small corner of the internet where I keep them. Each drawer holds one dead interface, made into one real object that does its whole job. Come in. Take your time. (The last two sentences are from THEME.md and "Welcome", above.) |
+| Contents page, drawer one's line | Read, and a hidden painting appears. |
+| Contents page, drawer two's line | Wait, and a marbled sheet appears. |
 | Contents page, drawer three | Nothing here yet. I'm still making it. (From "Empty", above.) |
+| Contents page, shared on social sites | Every house has an attic: the room under the roof where things go when we stop using them but cannot bear to throw them away. |
 | Drawer two, opening | Suminagashi, floating ink, is one of the oldest ways of marbling paper. Ink and clear water are touched to still water in turn, and rings of ink open out across it. A breath bends them. A sheet of paper laid on the water lifts the pattern, and no two sheets are ever the same. |
 | Drawer two, opening | Our progress bar is that tray. Each drop lands as the page loads. When everything has arrived, a sheet is laid on the water and lifted. You have not watched a bar fill. You have made a sheet of marbled paper by waiting. |
 | Drawer two, placard medium | HTML, CSS and JavaScript, after Aubrey Jaffer's mathematics of marbling |
@@ -102,7 +106,7 @@ Drafts, written during the build and waiting for @saloninahak to keep or replace
 - No-break spaces hold numbers and initials together: 38.2 × 12.8 cm, E. V. Lucas, eBook 10343.
 - Titles of books, magazines and artworks in italics; essays in quotes.
 - The cabinet is Attic: a capital A in prose, `attic` in addresses and file names. It lives at atticc.vercel.app.
-- Each drawer is a chapter, titled by its dead interface, in sentence case: the scrollbar, the progress bar. That comes first and largest. The object made of it keeps its own name and comes second, in italic: Fore-edge, The Marbling Tray.
+- Each drawer is a chapter, titled by its dead interface, in sentence case: the scrollbar, the progress bar. That comes first and largest. The object made of it keeps its own name, two words at most, and comes second, in italic: Fore-edge, Marbling Tray. On the cabinet's fronts, no "Drawer one": the name, the object, and one line about it.
 
 ## Labels and alt text
 

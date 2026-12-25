@@ -1,4 +1,4 @@
-/* The Marbling Tray: a progress bar. A seed decides a sequence of drops,
+/* Marbling Tray: a progress bar. A seed decides a sequence of drops,
    currents, breaths across the water and turns of it; each lands in the bath
    as progress passes its place. At 100% a sheet of paper is laid on the water and lifted, and it
    carries the ink away, mirrored, as a real sheet would. The maths is in

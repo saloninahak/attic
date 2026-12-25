@@ -117,39 +117,38 @@ a {
 }
 
 .title,
-.opening,
-.colophon,
-.turn-over {
+.opening {
   max-width: var(--measure);
 }
 
+/* Why Attic is here, told before anything is shown. */
 .opening {
   margin-top: clamp(2.5rem, 8vh, 5rem);
 }
 
-/* Catchword: the next section's first word, at the foot of this one. */
-.catchword {
-  margin-top: 1.1em;
-  text-align: right;
-  text-indent: 0;
-}
+/* ---- How every page ends (drawer one's and drawer two's too): the
+   colophon, centred as at the end of a book, then the running foot. */
 
 .colophon {
-  margin-top: clamp(4rem, 12vh, 7rem);
+  max-width: min(30em, 100%);
+  margin: clamp(5rem, 16vh, 9rem) auto 0;
   font-size: 0.86em;
   line-height: 1.5;
+  text-align: center;
+}
+
+.colophon h2 {
+  margin-bottom: 1.1em;
 }
 
 /* Who made it, first: the line a colophon has always opened with. */
 .colophon .made {
-  margin-bottom: 1.3em;
+  margin-bottom: 1.4em;
 }
 
+/* Each credit under its italic label, as a short centred block. */
 .colophon dl {
   margin: 0;
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.55em 1.4em;
 }
 
 .colophon dt {
@@ -157,24 +156,49 @@ a {
 }
 
 .colophon dd {
-  margin: 0;
+  margin: 0.1em 0 0;
+  text-wrap: balance;
 }
 
-/* The page's last line leads on to the first drawer, set like a catchword. */
-.turn-over {
-  margin-top: clamp(3rem, 10vh, 6rem);
-  text-align: right;
+.colophon dd + dt {
+  margin-top: 0.95em;
 }
 
-@media (max-width: 44rem) {
-  .colophon dl {
-    grid-template-columns: 1fr;
-    gap: 0.1em;
-  }
+/* The running foot closes the page as the running head opens a drawer's:
+   the way back on the left, the next drawer on the right, each with a
+   hand from the Fell Types pointing the way, as drawer one's notes do. */
+.running-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6em 1.5em;
+  margin-top: clamp(3.5rem, 11vh, 6.5rem);
+  font-size: 0.72em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 
-  .colophon dd + dt {
-    margin-top: 0.6em;
-  }
+.running-foot .next {
+  margin-left: auto;
+}
+
+.hand::before {
+  display: inline-block;
+  font-size: 1.9em;
+  line-height: 0;
+  letter-spacing: 0;
+  vertical-align: -0.1em;
+}
+
+.prev .hand::before {
+  content: "\261C"; /* ☜ */
+  margin-right: 0.4em;
+}
+
+.next .hand::before {
+  content: "\261E"; /* ☞ */
+  margin-left: 0.4em;
 }
 
 /* ---- The cabinet: a chest of black lacquer standing on the page, drawn
@@ -343,47 +367,27 @@ a {
   transition: color var(--settle);
 }
 
-.number {
-  font-size: 0.62em;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--gilt) 82%, var(--lacquer));
-}
-
 .name {
-  margin-top: 0.1em;
   font-size: 1.7em;
   line-height: 1.08;
   text-wrap: balance;
 }
 
 .work {
-  margin-top: 0.12em;
+  margin-top: 0.15em;
   font-style: italic;
   font-size: 1.08em;
   color: color-mix(in srgb, var(--gilt) 92%, var(--lacquer));
 }
 
-/* What it is, under a short fillet. */
+/* What it is, in one line. */
 .what {
-  position: relative;
   max-width: 21em;
-  margin-top: 0.55em;
-  padding-top: 0.55em;
-  font-size: 0.82em;
+  margin-top: 0.6em;
+  font-size: 0.86em;
   line-height: 1.4;
   color: color-mix(in srgb, var(--gilt) 76%, var(--lacquer));
   text-wrap: balance;
-}
-
-.what::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: calc(50% - 1.2em);
-  width: 2.4em;
-  height: 1px;
-  background: color-mix(in srgb, var(--gilt) 45%, var(--lacquer));
 }
 
 /* A turned brass pull either side. */
@@ -457,20 +461,11 @@ a {
   --gilt: color-mix(in srgb, #E9EDEA 60%, var(--lacquer));
 }
 
-.three .number {
-  color: var(--gilt);
-}
-
 .three .what {
-  margin-top: 0.4em;
-  padding-top: 0;
+  margin-top: 0;
   font-style: italic;
-  font-size: 0.92em;
+  font-size: 1em;
   color: var(--gilt);
-}
-
-.three .what::before {
-  content: none;
 }
 
 /* A narrow chest, as on a phone: one pull under each panel, so the
@@ -506,8 +501,8 @@ a {
 }
 
 /* Opening a drawer: further out under the pointer or the focus, further
-   still while pressed, and it stays out while its page loads (attic.js).
-   Coming out into the light, the gold brightens a little. */
+   still while pressed. Coming out into the light, the gold brightens a
+   little. */
 @media (hover: hover) {
   .drawer > a:hover {
     --open: 1.6rem;
@@ -523,14 +518,34 @@ a {
   outline: none;
 }
 
-.drawer > a:active,
-.drawer > a.opening {
+.drawer > a:active {
   --open: 2.2rem;
 }
 
 .drawer > a:active .front,
 .drawer > a:active .contents {
   transition-duration: 250ms;
+}
+
+/* Chosen: the drawer comes all the way out in one easy pull, and only then
+   does its page open (attic.js), the drawer carrying on towards you as the
+   page changes (tokens.css). */
+.drawer > a.pulled {
+  --open: 2.8rem;
+}
+
+.drawer > a.pulled .front,
+.drawer > a.pulled .contents {
+  transition-duration: 420ms;
+  transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.drawer > a.pulled .front {
+  view-transition-name: opened-drawer;
+}
+
+.drawer > a.pulled .lettering {
+  color: color-mix(in srgb, var(--gilt) 86%, white);
 }
 
 /* The focus ring sits round the lettering, in paper white, which shows on
@@ -548,13 +563,14 @@ a {
   }
 }
 
-/* ---- Wide screens: the title and its words on the left, the cabinet
-   standing to the right, as drawer two's tray does. */
+/* ---- Wide screens: the title and its story on the left, the cabinet
+   standing to the right, as drawer two's tray does; then the colophon and
+   the running foot across the whole page. */
 @media (min-width: 60rem) {
   .page {
     display: grid;
     grid-template-columns: minmax(0, var(--measure)) min(31rem, 46%);
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto 1fr auto auto;
     justify-content: space-between;
     column-gap: clamp(2.5rem, 5vw, 5rem);
   }
@@ -569,21 +585,21 @@ a {
     grid-row: 2;
   }
 
-  .colophon {
-    grid-column: 1;
-    grid-row: 3;
-  }
-
   .plate {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 2;
     align-self: start;
     width: 100%;
     margin: 0;
   }
 
-  .turn-over {
-    grid-column: 1;
+  .colophon {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .running-foot {
+    grid-column: 1 / -1;
     grid-row: 4;
   }
 }
